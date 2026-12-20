@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react'
+import { useState, type ChangeEvent, type DragEvent } from 'react'
 import './App.css'
 
 interface AnalysisResult {
@@ -24,18 +24,41 @@ function App() {
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [isDragging, setIsDragging] = useState(false)
+
+  const selectFile = (file?: File) => {
+    if (!file || loading) return
+
+    if (
+      file.type !== 'application/pdf' &&
+      !(file.type === '' && file.name.toLowerCase().endsWith('.pdf'))
+    ) {
+      setSelectedFile(null)
+      setResult(null)
+      setError('Please select a valid PDF file.')
+      return
+    }
+
+    setSelectedFile(file)
+    setResult(null)
+    setError('')
+  }
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
+    selectFile(event.target.files?.[0])
+    event.target.value = ''
+  }
 
-    if (file && file.type === 'application/pdf') {
-      setSelectedFile(file)
-      setResult(null)
-      setError('')
-    } else {
-      alert('Please select a valid PDF file.')
-      setSelectedFile(null)
+  const handleDrop = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault()
+    setIsDragging(false)
+
+    if (event.dataTransfer.files.length > 1) {
+      setError('Please drop one PDF at a time.')
+      return
     }
+
+    selectFile(event.dataTransfer.files[0])
   }
 
   const handleUpload = async () => {
@@ -67,7 +90,6 @@ function App() {
       }
 
       setResult(data)
-
     } catch (err) {
       setError(
         err instanceof Error
@@ -81,7 +103,6 @@ function App() {
 
   return (
     <main className="dashboard">
-
       <header className="header">
         <div>
           <h1>ClauseGuard</h1>
@@ -90,38 +111,59 @@ function App() {
 
         <label className="upload-button">
           + Upload Contract
-
           <input
             type="file"
             accept=".pdf,application/pdf"
             onChange={handleFileChange}
+            disabled={loading}
             hidden
           />
         </label>
       </header>
 
+      <label
+        className={`drop-zone${isDragging ? ' is-dragging' : ''}`}
+        onDragOver={(event) => {
+          event.preventDefault()
+          if (!loading) setIsDragging(true)
+        }}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setIsDragging(false)
+          }
+        }}
+        onDrop={handleDrop}
+      >
+        <input
+          type="file"
+          accept=".pdf,application/pdf"
+          onChange={handleFileChange}
+          disabled={loading}
+          hidden
+        />
+        <strong>
+          {isDragging ? 'Release to select your PDF' : 'Drag and drop a contract PDF here'}
+        </strong>
+        <span>or click to browse</span>
+      </label>
+
       {selectedFile && (
         <section className="welcome">
           <h2>Selected Contract</h2>
           <p>{selectedFile.name}</p>
-
-          <button
-            onClick={handleUpload}
-            disabled={loading}
-          >
+          <button onClick={handleUpload} disabled={loading}>
             {loading ? 'Analyzing...' : 'Analyze Contract'}
           </button>
         </section>
       )}
 
       {error && (
-        <section className="welcome">
+        <section className="welcome" role="alert">
           <p style={{ color: 'red' }}>{error}</p>
         </section>
       )}
 
       <section className="stats">
-
         <div className="card">
           <h3>Total Documents</h3>
           <h2>{result ? 1 : 0}</h2>
@@ -141,39 +183,28 @@ function App() {
           <h3>Low-Risk Clauses</h3>
           <h2>{result?.risk_summary.low ?? 0}</h2>
         </div>
-
       </section>
 
       {result && (
         <section className="welcome">
-
           <h2>Analysis Results</h2>
-
           <p><strong>Filename:</strong> {result.filename}</p>
-
           <p><strong>Total Pages:</strong> {result.total_pages}</p>
-
           <p><strong>Word Count:</strong> {result.word_count}</p>
-
           <p>
             <strong>Total Risks Detected:</strong>{' '}
             {result.total_risks_detected}
           </p>
 
           <h3>Detected Risk Clauses</h3>
-
           {result.detected_clauses.length > 0 ? (
             result.detected_clauses.map((clause, index) => (
               <div key={index}>
-                <p>
-                  <strong>Clause:</strong> {clause.clause}
-                </p>
-
+                <p><strong>Clause:</strong> {clause.clause}</p>
                 <p>
                   <strong>Risk Level:</strong>{' '}
                   {clause.risk_level.toUpperCase()}
                 </p>
-
                 <hr />
               </div>
             ))
@@ -182,28 +213,24 @@ function App() {
           )}
 
           <h3>Extracted Contract Text</h3>
-
           <pre style={{
             whiteSpace: 'pre-wrap',
             overflowWrap: 'anywhere'
           }}>
             {result.extracted_text}
           </pre>
-
         </section>
       )}
 
       {!result && (
         <section className="welcome">
           <h2>Welcome to ClauseGuard</h2>
-
           <p>
             Upload a contract PDF to identify potential risks
             and understand important clauses.
           </p>
         </section>
       )}
-
     </main>
   )
 }
