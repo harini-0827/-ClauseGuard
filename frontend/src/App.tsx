@@ -1,0 +1,211 @@
+import { useState, type ChangeEvent } from 'react'
+import './App.css'
+
+interface AnalysisResult {
+  filename: string
+  total_pages: number
+  extracted_text: string
+  word_count: number
+  detected_clauses: {
+    clause: string
+    risk_level: string
+  }[]
+  total_risks_detected: number
+  risk_summary: {
+    high: number
+    medium: number
+    low: number
+  }
+  status: string
+}
+
+function App() {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [result, setResult] = useState<AnalysisResult | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+
+    if (file && file.type === 'application/pdf') {
+      setSelectedFile(file)
+      setResult(null)
+      setError('')
+    } else {
+      alert('Please select a valid PDF file.')
+      setSelectedFile(null)
+    }
+  }
+
+  const handleUpload = async () => {
+    if (!selectedFile) {
+      setError('Please select a PDF file first.')
+      return
+    }
+
+    setLoading(true)
+    setError('')
+    setResult(null)
+
+    const formData = new FormData()
+    formData.append('file', selectedFile)
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:8000/upload-pdf',
+        {
+          method: 'POST',
+          body: formData,
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'PDF upload failed.')
+      }
+
+      setResult(data)
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <main className="dashboard">
+
+      <header className="header">
+        <div>
+          <h1>ClauseGuard</h1>
+          <p>AI-Powered Contract Risk Analysis</p>
+        </div>
+
+        <label className="upload-button">
+          + Upload Contract
+
+          <input
+            type="file"
+            accept=".pdf,application/pdf"
+            onChange={handleFileChange}
+            hidden
+          />
+        </label>
+      </header>
+
+      {selectedFile && (
+        <section className="welcome">
+          <h2>Selected Contract</h2>
+          <p>{selectedFile.name}</p>
+
+          <button
+            onClick={handleUpload}
+            disabled={loading}
+          >
+            {loading ? 'Analyzing...' : 'Analyze Contract'}
+          </button>
+        </section>
+      )}
+
+      {error && (
+        <section className="welcome">
+          <p style={{ color: 'red' }}>{error}</p>
+        </section>
+      )}
+
+      <section className="stats">
+
+        <div className="card">
+          <h3>Total Documents</h3>
+          <h2>{result ? 1 : 0}</h2>
+        </div>
+
+        <div className="card high">
+          <h3>High-Risk Clauses</h3>
+          <h2>{result?.risk_summary.high ?? 0}</h2>
+        </div>
+
+        <div className="card medium">
+          <h3>Medium-Risk Clauses</h3>
+          <h2>{result?.risk_summary.medium ?? 0}</h2>
+        </div>
+
+        <div className="card low">
+          <h3>Low-Risk Clauses</h3>
+          <h2>{result?.risk_summary.low ?? 0}</h2>
+        </div>
+
+      </section>
+
+      {result && (
+        <section className="welcome">
+
+          <h2>Analysis Results</h2>
+
+          <p><strong>Filename:</strong> {result.filename}</p>
+
+          <p><strong>Total Pages:</strong> {result.total_pages}</p>
+
+          <p><strong>Word Count:</strong> {result.word_count}</p>
+
+          <p>
+            <strong>Total Risks Detected:</strong>{' '}
+            {result.total_risks_detected}
+          </p>
+
+          <h3>Detected Risk Clauses</h3>
+
+          {result.detected_clauses.length > 0 ? (
+            result.detected_clauses.map((clause, index) => (
+              <div key={index}>
+                <p>
+                  <strong>Clause:</strong> {clause.clause}
+                </p>
+
+                <p>
+                  <strong>Risk Level:</strong>{' '}
+                  {clause.risk_level.toUpperCase()}
+                </p>
+
+                <hr />
+              </div>
+            ))
+          ) : (
+            <p>No predefined risk keywords detected.</p>
+          )}
+
+          <h3>Extracted Contract Text</h3>
+
+          <pre style={{
+            whiteSpace: 'pre-wrap',
+            overflowWrap: 'anywhere'
+          }}>
+            {result.extracted_text}
+          </pre>
+
+        </section>
+      )}
+
+      {!result && (
+        <section className="welcome">
+          <h2>Welcome to ClauseGuard</h2>
+
+          <p>
+            Upload a contract PDF to identify potential risks
+            and understand important clauses.
+          </p>
+        </section>
+      )}
+
+    </main>
+  )
+}
+
+export default App
