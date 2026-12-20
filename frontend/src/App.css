@@ -228,3 +228,43 @@
     transform: translateY(-6px) scale(1.12);
   }
 }
+.risk-clause {
+  --risk-color: #765d61;
+  --risk-bg: #f7f1ea;
+  margin: 16px 0;
+  padding: 18px 22px;
+  border-left: 4px solid var(--risk-color);
+  border-radius: 14px;
+  background: var(--risk-bg);
+}
+
+.risk-high {
+  --risk-color: #b42332;
+  --risk-bg: #fff0f1;
+}
+
+.risk-medium {
+  --risk-color: #8a5408;
+  --risk-bg: #fff5df;
+}
+
+.risk-low {
+  --risk-color: #28643a;
+  --risk-bg: #edf8ef;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--risk-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.risk-clause p {
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}

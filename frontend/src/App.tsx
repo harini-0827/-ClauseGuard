@@ -232,14 +232,15 @@ function App() {
           <h3>Detected Risk Clauses</h3>
           {result.detected_clauses.length > 0 ? (
             result.detected_clauses.map((clause, index) => (
-              <div key={index}>
-                <p><strong>Clause:</strong> {clause.clause}</p>
-                <p>
-                  <strong>Risk Level:</strong>{' '}
-                  {clause.risk_level.toUpperCase()}
-                </p>
-                <hr />
-              </div>
+              <div
+  key={index}
+  className={`risk-clause risk-${clause.risk_level.toLowerCase()}`}
+>
+  <span className="risk-badge">
+    {clause.risk_level.toUpperCase()} RISK
+  </span>
+  <p><strong>Clause:</strong> {clause.clause}</p>
+</div>
             ))
           ) : (
             <p>No predefined risk keywords detected.</p>
