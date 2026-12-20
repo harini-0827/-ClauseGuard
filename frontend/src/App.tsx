@@ -141,6 +141,39 @@ function App() {
           disabled={loading}
           hidden
         />
+        <svg
+  className="pdf-icon"
+  viewBox="0 0 64 64"
+  width="64"
+  height="64"
+  aria-hidden="true"
+>
+  <path
+    d="M16 6h22l12 12v40H16z"
+    fill="#fff5f8"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinejoin="round"
+  />
+  <path
+    d="M38 6v12h12"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinejoin="round"
+  />
+  <rect x="9" y="29" width="38" height="18" rx="4" fill="currentColor" />
+  <text
+    x="28"
+    y="42"
+    textAnchor="middle"
+    fontSize="11"
+    fontWeight="700"
+    fill="white"
+  >
+    PDF
+  </text>
+</svg>
         <strong>
           {isDragging ? 'Release to select your PDF' : 'Drag and drop a contract PDF here'}
         </strong>

@@ -215,3 +215,16 @@
     transition: none;
   }
 }
+.pdf-icon {
+  color: #8d2045;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pdf-icon {
+    transition: transform 250ms ease;
+  }
+
+  .drop-zone.is-dragging .pdf-icon {
+    transform: translateY(-6px) scale(1.12);
+  }
+}
