@@ -268,3 +268,15 @@
   margin: 10px 0 0;
   overflow-wrap: anywhere;
 }
+.contract-text {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #35282b;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 24px;
+  background: #fffaf6;
+  border: 1px solid #ead9d4;
+  border-radius: 16px;
+}

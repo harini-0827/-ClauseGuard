@@ -247,12 +247,9 @@ function App() {
           )}
 
           <h3>Extracted Contract Text</h3>
-          <pre style={{
-            whiteSpace: 'pre-wrap',
-            overflowWrap: 'anywhere'
-          }}>
-            {result.extracted_text}
-          </pre>
+         <pre className="contract-text">
+  {result.extracted_text}
+</pre>
         </section>
       )}
 
