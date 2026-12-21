@@ -181,7 +181,7 @@ function App() {
       </label>
 
       {selectedFile && (
-        <section className="welcome">
+  <section className="welcome selected-contract">
           <h2>Selected Contract</h2>
           <p>{selectedFile.name}</p>
           <button onClick={handleUpload} disabled={loading}>

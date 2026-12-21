@@ -406,3 +406,20 @@
   margin: 0;
   background: #fff;
 }
+.selected-contract {
+  border-left: 4px solid #8d2045;
+  background: linear-gradient(135deg, #fff, #fff5f8);
+}
+
+.selected-contract h2 {
+  font-size: 22px;
+}
+
+.selected-contract p {
+  overflow-wrap: anywhere;
+}
+
+.selected-contract button {
+  font: inherit;
+  font-weight: 600;
+}
