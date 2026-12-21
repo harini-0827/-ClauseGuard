@@ -6,6 +6,8 @@ from io import BytesIO
 from fastapi.middleware.cors import CORSMiddleware
 import sqlite3
 from datetime import datetime
+import difflib
+from pydantic import BaseModel
 import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -41,7 +43,10 @@ def init_db():
 
 
 init_db()
-
+# Document comparison request model
+class ComparisonRequest(BaseModel):
+    original_text: str
+    modified_text: str
 
 app = FastAPI(
     title="ClauseGuard API",
@@ -383,3 +388,40 @@ def get_document_details(document_id: int):
 
     finally:
         connection.close()
+# POST API for document comparison
+@app.post("/compare-documents")
+def compare_documents(request: ComparisonRequest):
+
+    original_lines = request.original_text.splitlines()
+    modified_lines = request.modified_text.splitlines()
+
+    matcher = difflib.SequenceMatcher(
+        None,
+        original_lines,
+        modified_lines
+    )
+
+    added = []
+    removed = []
+    modified = []
+
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+
+        if tag == "insert":
+            added.extend(modified_lines[j1:j2])
+
+        elif tag == "delete":
+            removed.extend(original_lines[i1:i2])
+
+        elif tag == "replace":
+            modified.append({
+                "original": original_lines[i1:i2],
+                "updated": modified_lines[j1:j2]
+            })
+
+    return {
+        "added_clauses": added,
+        "removed_clauses": removed,
+        "modified_clauses": modified,
+        "total_changes": len(added) + len(removed) + len(modified)
+    }
