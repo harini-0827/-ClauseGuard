@@ -188,6 +188,11 @@ function App() {
             {loading && <span className="loading-spinner" aria-hidden="true" />}
   {loading ? 'Analyzing contract…' : 'Analyze Contract'}
           </button>
+          {result && (
+  <p className="analysis-status" role="status">
+    Analysis complete. Use <strong>Upload Contract</strong> to choose another PDF.
+  </p>
+)}
         </section>
       )}
 
