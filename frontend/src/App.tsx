@@ -185,7 +185,8 @@ function App() {
           <h2>Selected Contract</h2>
           <p>{selectedFile.name}</p>
           <button onClick={handleUpload} disabled={loading}>
-            {loading ? 'Analyzing...' : 'Analyze Contract'}
+            {loading && <span className="loading-spinner" aria-hidden="true" />}
+  {loading ? 'Analyzing contract…' : 'Analyze Contract'}
           </button>
         </section>
       )}
