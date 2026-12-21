@@ -919,7 +919,7 @@
 }
 
 .comparison-inputs h3 {
-  color: #334155;
+  color: #3a0910;
   margin-bottom: 12px;
 }
 
@@ -937,8 +937,8 @@
 
 .comparison-inputs textarea:focus {
   outline: none;
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+  border-color: #51051e;
+  box-shadow: 0 0 0 3px rgba(130, 26, 48, 0.12);
 }
 
 .document-comparison button {
@@ -987,4 +987,35 @@
   .comparison-inputs {
     grid-template-columns: 1fr;
   }
+}
+/* Risk Comparison */
+.risk-comparison {
+  margin-top: 25px;
+  padding: 22px;
+  background: #fff7f8;
+  border: 1px solid #f0d5dc;
+  border-radius: 14px;
+}
+
+.risk-comparison h4 {
+  color: #670626;
+  margin-bottom: 18px;
+}
+
+.risk-comparison > div {
+  margin-top: 15px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #f0e2e5;
+  border-radius: 10px;
+}
+
+.risk-comparison h5 {
+  color: #670626;
+  margin-bottom: 10px;
+}
+
+.risk-comparison p {
+  margin: 6px 0;
+  color: #765d61;
 }

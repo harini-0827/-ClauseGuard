@@ -8,6 +8,16 @@ interface ComparisonResult {
     updated: string[];
   }[];
   total_changes: number;
+  original_risk_summary: {
+  high: number;
+  medium: number;
+  low: number;
+};
+modified_risk_summary: {
+  high: number;
+  medium: number;
+  low: number;
+};
 }
 
 function DocumentComparison() {
@@ -93,6 +103,32 @@ function DocumentComparison() {
         <div className="comparison-results">
           <h3>Comparison Results</h3>
           <p>Total Changes: {result.total_changes}</p>
+          <div className="risk-comparison">
+  <h4>Risk Analysis Comparison</h4>
+  <p>
+  {result.modified_risk_summary.high <
+  result.original_risk_summary.high
+    ? "Great! High-risk clauses have decreased."
+    : result.modified_risk_summary.high >
+      result.original_risk_summary.high
+    ? "Warning! High-risk clauses have increased."
+    : "High-risk clause count remains unchanged."}
+</p>
+
+  <div>
+    <h5>Original Contract</h5>
+    <p>High: {result.original_risk_summary.high}</p>
+    <p>Medium: {result.original_risk_summary.medium}</p>
+    <p>Low: {result.original_risk_summary.low}</p>
+  </div>
+
+  <div>
+    <h5>Modified Contract</h5>
+    <p>High: {result.modified_risk_summary.high}</p>
+    <p>Medium: {result.modified_risk_summary.medium}</p>
+    <p>Low: {result.modified_risk_summary.low}</p>
+  </div>
+</div>
 
           <h4>Added Clauses ({result.added_clauses.length})</h4>
           {result.added_clauses.map((clause, index) => (

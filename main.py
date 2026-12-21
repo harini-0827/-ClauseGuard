@@ -418,10 +418,27 @@ def compare_documents(request: ComparisonRequest):
                 "original": original_lines[i1:i2],
                 "updated": modified_lines[j1:j2]
             })
+      # Analyze risks in both contract versions
+    original_risks = detect_risks(request.original_text)
+    modified_risks = detect_risks(request.modified_text)
+
+    original_risk_summary = {
+        "high": sum(1 for r in original_risks if r["risk_level"] == "high"),
+        "medium": sum(1 for r in original_risks if r["risk_level"] == "medium"),
+        "low": sum(1 for r in original_risks if r["risk_level"] == "low")
+    }
+
+    modified_risk_summary = {
+        "high": sum(1 for r in modified_risks if r["risk_level"] == "high"),
+        "medium": sum(1 for r in modified_risks if r["risk_level"] == "medium"),
+        "low": sum(1 for r in modified_risks if r["risk_level"] == "low")
+    }          
 
     return {
         "added_clauses": added,
         "removed_clauses": removed,
         "modified_clauses": modified,
-        "total_changes": len(added) + len(removed) + len(modified)
+        "total_changes": len(added) + len(removed) + len(modified),
+        "original_risk_summary": original_risk_summary,
+        "modified_risk_summary": modified_risk_summary
     }
