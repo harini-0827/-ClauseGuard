@@ -57,7 +57,7 @@ function DocumentHistory() {
   if (loading) return <p>Loading document history...</p>;
 
   return (
-    <section className="document-history">
+    <section id="history-section" className="document-history">
       <h2>Document History</h2>
       <p>Your previously analyzed contracts.</p>
 

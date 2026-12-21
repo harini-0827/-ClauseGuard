@@ -53,7 +53,7 @@ function ObligationsDetection() {
   };
 
   return (
-    <section className="obligations-section">
+    <section id="obligations-section" className="obligations-section">
       <h2>Obligations & Deadlines</h2>
       <p>Identify important responsibilities and deadlines in your contract.</p>
 

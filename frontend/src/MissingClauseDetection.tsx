@@ -53,7 +53,7 @@ function MissingClauseDetection() {
   };
 
   return (
-    <section className="missing-clause-section">
+    <section id="missing-section" className="missing-clause-section">
       <h2>Missing Clause Detection</h2>
       <p>Identify potentially missing clauses in your contract.</p>
 

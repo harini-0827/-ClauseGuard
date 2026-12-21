@@ -113,7 +113,15 @@ function App() {
 
   return (
     <main className="dashboard">
-      <header className="header">
+      <nav className="dashboard-nav">
+  <a href="#upload-section">Upload</a>
+  <a href="#history-section">History</a>
+  <a href="#comparison-section">Comparison</a>
+  <a href="#missing-section">Missing Clauses</a>
+  <a href="#conflict-section">Conflicts</a>
+  <a href="#obligations-section">Obligations</a>
+</nav>
+      <header id="upload-section" className="header">
         <div>
           <h1>ClauseGuard</h1>
           <p>AI-Powered Contract Risk Analysis</p>

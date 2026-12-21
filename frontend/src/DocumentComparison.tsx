@@ -69,7 +69,7 @@ function DocumentComparison() {
   };
 
   return (
-    <section className="document-comparison">
+    <section id="comparison-section" className="document-comparison">
       <h2>Document Comparison</h2>
       <p>Compare two contract versions and identify changes.</p>
 
