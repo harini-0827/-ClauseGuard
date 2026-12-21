@@ -6,9 +6,14 @@ interface AnalysisResult {
   total_pages: number
   extracted_text: string
   word_count: number
-  detected_clauses: {
+    detected_clauses: {
     clause: string
     risk_level: string
+    explanation: {
+      why_flagged: string
+      potential_impact: string
+      recommendation: string
+    }
   }[]
   total_risks_detected: number
   risk_summary: {
@@ -314,23 +319,42 @@ function App() {
 </div>
 
     <div className="result-section">
-      <h3>Detected Risk Clauses</h3>
-      {result.detected_clauses.length > 0 ? (
-        result.detected_clauses.map((clause, index) => (
-          <div
-            key={index}
-            className={`risk-clause risk-${clause.risk_level.toLowerCase()}`}
-          >
-            <span className="risk-badge">
-              {clause.risk_level.toUpperCase()} RISK
-            </span>
-            <p><strong>Clause:</strong> {clause.clause}</p>
+  <h3>Detected Risk Clauses</h3>
+
+  {result.detected_clauses.length > 0 ? (
+    result.detected_clauses.map((clause, index) => (
+      <div
+        key={index}
+        className={`risk-clause risk-${clause.risk_level.toLowerCase()}`}
+      >
+        <span className="risk-badge">
+          {clause.risk_level.toUpperCase()} RISK
+        </span>
+
+        <p><strong>Clause:</strong> {clause.clause}</p>
+
+        <div className="clause-explanation">
+          <div>
+            <h4>Why Was This Flagged?</h4>
+            <p>{clause.explanation.why_flagged}</p>
           </div>
-        ))
-      ) : (
-        <p>No predefined risk keywords detected.</p>
-      )}
-    </div>
+
+          <div>
+            <h4>Potential Impact</h4>
+            <p>{clause.explanation.potential_impact}</p>
+          </div>
+
+          <div>
+            <h4>Recommendation</h4>
+            <p>{clause.explanation.recommendation}</p>
+          </div>
+        </div>
+      </div>
+    ))
+  ) : (
+    <p>No predefined risk keywords detected.</p>
+  )}
+</div>
 
     <div className="result-section">
       <h3>Extracted Contract Text</h3>
@@ -350,6 +374,27 @@ function App() {
           </p>
         </section>
       )}
+      <footer className="legal-disclaimer">
+  <div className="disclaimer-icon">⚖️</div>
+
+  <div>
+    <h3>Important Legal Disclaimer</h3>
+
+    <p>
+      ClauseGuard provides automated contract analysis for
+      informational purposes only. The detected risks,
+      explanations, and recommendations are not legal advice
+      and should not be considered a substitute for consultation
+      with a qualified legal professional.
+    </p>
+
+    <p>
+      Always review your agreement carefully and seek
+      professional legal advice before making important
+      contractual decisions.
+    </p>
+  </div>
+</footer>
     </main>
   )
 }

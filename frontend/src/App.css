@@ -665,3 +665,125 @@
     transition: none;
   }
 }
+/* Clause Explanation Cards */
+
+.clause-explanation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.clause-explanation > div {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #eadde1;
+  border-radius: 14px;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.clause-explanation > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(103, 6, 38, 0.08);
+}
+
+.clause-explanation h4 {
+  margin: 0 0 10px;
+  color: #670626;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.clause-explanation p {
+  margin: 0;
+  color: #765d61;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+  .clause-explanation {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .clause-explanation > div {
+    transition: none;
+  }
+
+  .clause-explanation > div:hover {
+    transform: none;
+  }
+}
+/* Legal Disclaimer */
+
+.legal-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 35px;
+  padding: 26px 30px;
+  background: linear-gradient(135deg, #fff8fa, #fffdfb);
+  border: 1px solid #ead5dc;
+  border-left: 5px solid #870d38;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(103, 6, 38, 0.05);
+  animation: rise-in 600ms ease both;
+}
+
+.disclaimer-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  background: #f8e8ee;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.legal-disclaimer h3 {
+  margin: 0 0 12px;
+  color: #670626;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.legal-disclaimer p {
+  margin: 0 0 10px;
+  color: #765d61;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.legal-disclaimer p:last-child {
+  margin-bottom: 0;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .legal-disclaimer {
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .disclaimer-icon {
+    min-width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-disclaimer {
+    animation: none;
+  }
+}

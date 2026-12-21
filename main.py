@@ -44,6 +44,65 @@ def analyze_text(agreement: AgreementText):
         "character_count": len(text),
         "analysis_status": "Text received"
     }
+# Clause explanation system
+
+def explain_risk(keyword: str):
+
+    explanations = {
+        "unlimited liability": {
+            "why_flagged": "This clause may expose a party to unlimited financial responsibility.",
+            "potential_impact": "You could face significant financial losses if a dispute or claim occurs.",
+            "recommendation": "Consider negotiating a reasonable liability cap."
+        },
+
+        "without notice": {
+            "why_flagged": "This wording may allow an action to take place without prior notification.",
+            "potential_impact": "You might not receive sufficient time to respond or prepare.",
+            "recommendation": "Review whether advance written notice should be required."
+        },
+
+        "terminate at any time": {
+            "why_flagged": "This wording may allow a party to terminate the agreement at any time.",
+            "potential_impact": "You could lose access to services or contractual benefits unexpectedly.",
+            "recommendation": "Consider negotiating reasonable termination conditions and notice periods."
+        },
+
+        "automatic renewal": {
+            "why_flagged": "This clause may automatically extend the agreement.",
+            "potential_impact": "You could remain bound by the agreement for another term if you miss the cancellation deadline.",
+            "recommendation": "Check the renewal period and cancellation deadline."
+        },
+
+        "penalty": {
+            "why_flagged": "This clause mentions a financial penalty.",
+            "potential_impact": "You may have to pay additional charges if certain contractual conditions are not met.",
+            "recommendation": "Review how the penalty is calculated and when it applies."
+        },
+
+        "non-refundable": {
+            "why_flagged": "This wording may restrict your ability to receive a refund.",
+            "potential_impact": "You might lose money even if you cancel or discontinue the agreement.",
+            "recommendation": "Check whether any exceptions or refund conditions are available."
+        },
+
+        "written notice": {
+            "why_flagged": "This clause requires communication through written notice.",
+            "potential_impact": "You may need to follow specific written communication procedures to exercise your contractual rights.",
+            "recommendation": "Check the required notice format, delivery method, and deadline."
+        },
+
+        "confidential information": {
+            "why_flagged": "This clause concerns the protection of confidential information.",
+            "potential_impact": "You may have obligations to protect certain information from unauthorized disclosure.",
+            "recommendation": "Review what information is confidential and how long the obligation continues."
+        }
+    }
+
+    return explanations.get(keyword, {
+        "why_flagged": "This clause matched a predefined risk keyword.",
+        "potential_impact": "Its actual impact depends on the surrounding contractual language.",
+        "recommendation": "Review the complete clause before accepting the agreement."
+    })
 # Basic clause detection
 
 # Risk classification system
@@ -82,7 +141,8 @@ def detect_risks(text: str):
 
                 detected_clauses.append({
                     "clause": keyword,
-                    "risk_level": risk_level
+                    "risk_level": risk_level,
+                    "explanation": explain_risk(keyword)
                 })
 
     return detected_clauses
