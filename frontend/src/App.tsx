@@ -261,7 +261,7 @@ function App() {
   </section>
 )}
 
-      {!result && (
+     {!result && !selectedFile && !error && (
         <section className="welcome">
           <h2>Welcome to ClauseGuard</h2>
           <p>
