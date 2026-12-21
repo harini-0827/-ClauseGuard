@@ -58,7 +58,7 @@ function ConflictingClauseDetection() {
   };
 
   return (
-    <section className="conflict-detection">
+    <section id="conflict-section" className="conflict-detection">
       <h2>Conflicting Clause Detection</h2>
       <p>Identify potentially contradictory statements in your contract.</p>
 

@@ -6,6 +6,7 @@ import MissingClauseDetection from "./MissingClauseDetection";
 import ConflictingClauseDetection from "./ConflictingClauseDetection";
 import ObligationsDetection from "./ObligationsDetection";
 import HowItWorks from "./HowItWorks";
+import PDFViewer from "./PDFViewer";
 
 interface AnalysisResult {
   filename: string
@@ -389,6 +390,9 @@ function App() {
           </p>
         </section>
       )}
+      {selectedFile && (
+  <PDFViewer file={selectedFile} />
+)}
             <DocumentHistory />
 
 <DocumentComparison />

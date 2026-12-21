@@ -1339,3 +1339,66 @@ html {
     grid-template-columns: 1fr;
   }
 }
+/* PDF Viewer */
+.pdf-viewer {
+  margin-top: 35px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #f0d5dc;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(70, 24, 37, 0.06);
+  overflow: hidden;
+}
+
+.pdf-viewer h2 {
+  color: #670626;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.pdf-page {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+  padding: 15px;
+  background: #f8f4f5;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.pdf-page canvas {
+  max-width: 100%;
+  height: auto !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 768px) {
+  .pdf-viewer {
+    padding: 15px;
+  }
+
+  .pdf-page {
+    padding: 5px;
+  }
+}
+/* Risky Clause Highlights */
+.risk-highlight {
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.risk-highlight.high {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+.risk-highlight.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.risk-highlight.low {
+  background: #dcfce7;
+  color: #166534;
+}
