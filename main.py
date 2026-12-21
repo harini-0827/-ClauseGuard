@@ -164,53 +164,81 @@ def analyze_clauses(agreement: AgreementText):
 
 
 # POST API for PDF upload
+# POST API for PDF upload
 @app.post("/upload-pdf")
 async def upload_pdf(file: UploadFile = File(...)):
 
-    if not file.filename.lower().endswith(".pdf"):
-        raise HTTPException(
-            status_code=400,
-            detail="Please upload a PDF file."
-        )
-
-    pdf_content = await file.read()
-
-    if not pdf_content:
-        raise HTTPException(
-            status_code=400,
-            detail="Uploaded PDF is empty."
-        )
-
     try:
-        pdf = PdfReader(BytesIO(pdf_content))
+        # Step 1: Validate file extension
+        if not file.filename or not file.filename.lower().endswith(".pdf"):
+            raise HTTPException(
+                status_code=400,
+                detail="Please upload a PDF file."
+            )
 
-        extracted_text = ""
+        # Step 2: Set maximum file size to 10 MB
+        MAX_FILE_SIZE = 10 * 1024 * 1024
 
-        for page in pdf.pages:
-            extracted_text += page.extract_text() or ""
+        # Step 3: Read maximum allowed size + 1 byte
+        pdf_content = await file.read(MAX_FILE_SIZE + 1)
 
-        detected_clauses = detect_risks(extracted_text)
-        risk_summary = {
-    "high": sum(1 for clause in detected_clauses if clause["risk_level"] == "high"),
-    "medium": sum(1 for clause in detected_clauses if clause["risk_level"] == "medium"),
-    "low": sum(1 for clause in detected_clauses if clause["risk_level"] == "low")
-}
-        return {
-             "filename": file.filename,
-    "total_pages": len(pdf.pages),
-    "extracted_text": extracted_text,
-    "word_count": len(extracted_text.split()),
-    "detected_clauses": detected_clauses,
-    "total_risks_detected": len(detected_clauses),
-    "risk_summary": risk_summary,
-    "status": "PDF processed successfully"
-        }
+        # Step 4: Check file size
+        if len(pdf_content) > MAX_FILE_SIZE:
+            raise HTTPException(
+                status_code=413,
+                detail="PDF file is too large. Maximum allowed size is 10 MB."
+            )
 
-    except Exception:
-        raise HTTPException(
-            status_code=400,
-            detail="Unable to read this PDF file."
-        )
+        # Step 5: Check whether file is empty
+        if not pdf_content:
+            raise HTTPException(
+                status_code=400,
+                detail="Uploaded PDF is empty."
+            )
+
+        # Step 6: Extract PDF text and analyze clauses
+        try:
+            pdf = PdfReader(BytesIO(pdf_content))
+
+            extracted_text = ""
+
+            for page in pdf.pages:
+                extracted_text += page.extract_text() or ""
+
+            detected_clauses = detect_risks(extracted_text)
+
+            risk_summary = {
+                "high": sum(
+                    1 for clause in detected_clauses
+                    if clause["risk_level"] == "high"
+                ),
+                "medium": sum(
+                    1 for clause in detected_clauses
+                    if clause["risk_level"] == "medium"
+                ),
+                "low": sum(
+                    1 for clause in detected_clauses
+                    if clause["risk_level"] == "low"
+                )
+            }
+
+            return {
+                "filename": file.filename,
+                "total_pages": len(pdf.pages),
+                "extracted_text": extracted_text,
+                "word_count": len(extracted_text.split()),
+                "detected_clauses": detected_clauses,
+                "total_risks_detected": len(detected_clauses),
+                "risk_summary": risk_summary,
+                "status": "PDF processed successfully"
+            }
+
+        except Exception:
+            raise HTTPException(
+                status_code=400,
+                detail="Unable to read this PDF file."
+            )
 
     finally:
+        # Step 7: Always close the uploaded file
         await file.close()
