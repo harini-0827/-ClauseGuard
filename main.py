@@ -1,3 +1,6 @@
+import ollama
+import os
+from dotenv import load_dotenv
 import json
 from io import BytesIO
 from reportlab.lib.pagesizes import A4
@@ -16,6 +19,7 @@ from pydantic import BaseModel
 import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
 # Database connection
 def get_db_connection():
     connection = sqlite3.connect("clauseguard.db")
@@ -207,10 +211,50 @@ def analyze_clauses(agreement: AgreementText):
         "detected_clauses": detected_clauses,
         "total_risks_detected": len(detected_clauses)
     }
+# Free local AI-powered contract analysis
+def analyze_contract_with_ai(contract_text: str):
 
+    response = ollama.chat(
+        model="llama3.2:3b",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+                Analyze the contract and return valid JSON only.
 
-    
+                Use this structure:
+                {
+                    "detected_clauses": [
+                        {
+                            "clause": "Actual clause text",
+                            "risk_level": "high",
+                            "explanation": {
+                                "why_flagged": "Reason",
+                                "potential_impact": "Possible impact",
+                                "recommendation": "Suggested improvement"
+                            }
+                        }
+                    ]
+                }
 
+                Risk levels: high, medium, low.
+                Do not invent contract clauses.
+                If no risks are found, return an empty list.
+                This is informational analysis, not legal advice.
+                """
+            },
+            {
+                "role": "user",
+                "content": contract_text
+            }
+        ],
+        format="json",
+        options={"temperature": 0.1}
+    )
+
+    result = json.loads(response.message.content)
+
+    return result.get("detected_clauses", [])
 
 # POST API for PDF upload
 # POST API for PDF upload
@@ -260,7 +304,7 @@ async def upload_pdf(file: UploadFile = File(...)):
             for page in pdf.pages:
                 extracted_text += page.extract_text() or ""
 
-            detected_clauses = detect_risks(extracted_text)
+            detected_clauses = analyze_contract_with_ai(extracted_text)
 
             risk_summary = {
                 "high": sum(
@@ -327,10 +371,11 @@ async def upload_pdf(file: UploadFile = File(...)):
 
         except Exception as e:
             logger.exception("PDF processing failed")
+            print("ACTUAL ERROR:", repr(e))
 
             raise HTTPException(
-                status_code=400,
-                detail="Unable to read or process this PDF file."
+             status_code=400,
+             detail="Unable to read or process this PDF file."
             )
 
     finally:
