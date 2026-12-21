@@ -1419,3 +1419,223 @@ html {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(124, 29, 58, 0.25);
 }
+/* ===== ClauseGuard Premium Ambient Effects ===== */
+
+.dashboard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.dashboard::before,
+.dashboard::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(75px);
+  opacity: 0.35;
+  animation: floating-glow 12s ease-in-out infinite alternate;
+}
+
+.dashboard::before {
+  top: 12%;
+  left: -180px;
+  background: #d98ba8;
+}
+
+.dashboard::after {
+  top: 48%;
+  right: -180px;
+  background: #d9b58e;
+  animation-delay: 3s;
+}
+
+@keyframes floating-glow {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  to {
+    transform: translate3d(35px, -25px, 0) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard::before,
+  .dashboard::after {
+    animation: none;
+  }
+}
+/* ===== Premium Card Interactions ===== */
+
+.card,
+.welcome,
+.result-section,
+.document-history,
+.document-comparison,
+.clause-explanation {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.card:hover,
+.welcome:hover,
+.result-section:hover,
+.document-history:hover,
+.document-comparison:hover,
+.clause-explanation:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(91, 25, 48, 0.10);
+}
+
+/* Premium Button Interaction */
+
+button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+button:hover {
+  filter: brightness(1.04);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Accessible Keyboard Focus */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(128, 39, 70, 0.35);
+  outline-offset: 3px;
+}
+
+/* Respect Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .welcome,
+  .result-section,
+  .document-history,
+  .document-comparison,
+  .clause-explanation,
+  button {
+    transition: none;
+  }
+
+  .card:hover,
+  .welcome:hover,
+  .result-section:hover,
+  .document-history:hover,
+  .document-comparison:hover,
+  .clause-explanation:hover {
+    transform: none;
+  }
+}
+/* ===== Smooth Dashboard Entrance ===== */
+
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header,
+.stats,
+.welcome,
+.drop-zone,
+.analysis-results,
+.document-overview,
+.analysis-summary,
+.risk-distribution,
+.clause-explanation,
+.document-history,
+.document-comparison,
+.legal-disclaimer {
+  animation: section-reveal 0.7s ease both;
+}
+
+.stats {
+  animation-delay: 0.1s;
+}
+
+.drop-zone {
+  animation-delay: 0.15s;
+}
+
+.analysis-results {
+  animation-delay: 0.2s;
+}
+
+.document-overview {
+  animation-delay: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .stats,
+  .welcome,
+  .drop-zone,
+  .analysis-results,
+  .document-overview,
+  .analysis-summary,
+  .risk-distribution,
+  .clause-explanation,
+  .document-history,
+  .document-comparison,
+  .legal-disclaimer {
+    animation: none;
+  }
+}
+/* ===== Premium Scrollbar ===== */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f1ed;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b3453, #572039);
+  border-radius: 20px;
+  border: 2px solid #f8f1ed;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a34c6b;
+}
+
+/* ===== Text Selection ===== */
+
+::selection {
+  background: rgba(139, 52, 83, 0.2);
+  color: #572039;
+}
+
+/* ===== Smooth Page Scrolling ===== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

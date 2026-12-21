@@ -30,27 +30,83 @@ function DocumentHistory() {
   const [selectedDocument, setSelectedDocument] =
   useState<DocumentDetails | null>(null);
 
-  useEffect(() => {
-    fetch("http://127.0.0.1:8000/documents")
-      .then((response) => response.json())
-      .then((data) => setDocuments(data.documents))
-      .catch((error) => console.error("History loading failed:", error))
-      .finally(() => setLoading(false));
-  }, []);
-  const viewDocument = async (id: number) => {
+ useEffect(() => {
+  const loadDocuments = async () => {
+    try {
+      const response = await fetch("http://127.0.0.1:8000/documents");
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch documents");
+      }
+
+      const data = await response.json();
+      setDocuments(data.documents || []);
+    } catch (error) {
+      console.error("History loading failed:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  loadDocuments();
+}, []);
+  const deleteDocument = async (id: number) => {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this document from history?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch(
+      `http://127.0.0.1:8000/documents/${id}`,
+      {
+        method: "DELETE",
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to delete document.");
+    }
+
+    setDocuments((previousDocuments) =>
+      previousDocuments.filter((document) => document.id !== id)
+    );
+
+    if (selectedDocument?.id === id) {
+      setSelectedDocument(null);
+    }
+
+    alert("Document deleted successfully.");
+  } catch (error) {
+    console.error("Document deletion failed:", error);
+    alert("Failed to delete document. Please try again.");
+  }
+};
+ const viewDocument = async (id: number) => {
   try {
     const response = await fetch(
       `http://127.0.0.1:8000/documents/${id}`
     );
 
     if (!response.ok) {
-      throw new Error("Unable to load document details.");
+      throw new Error(`Failed to load document: ${response.status}`);
     }
 
     const data = await response.json();
+
+    console.log("Previous document loaded:", data);
+
     setSelectedDocument(data);
+
+    setTimeout(() => {
+      document.querySelector(".previous-analysis")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+
   } catch (error) {
-    console.error(error);
+    console.error("Opening document failed:", error);
+    alert("Unable to open previous analysis.");
   }
 };
 
@@ -86,6 +142,15 @@ function DocumentHistory() {
                 </span>
                 <span>{document.medium_risks} Medium</span>
                 <span>{document.low_risks} Low</span>
+                              <button
+                className="delete-history-button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  deleteDocument(document.id);
+                }}
+              >
+                Delete
+              </button>
               </div>
             </div>
           ))}

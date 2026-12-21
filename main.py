@@ -1,6 +1,7 @@
 import ollama
 import os
 import json
+import time
 from io import BytesIO
 from reportlab.lib.pagesizes import A4
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
@@ -212,6 +213,13 @@ def analyze_clauses(agreement: AgreementText):
     }
 # Free local AI-powered contract analysis
 def analyze_contract_with_ai(contract_text: str):
+    def analyze_contract_with_ai(contract_text: str):
+
+      print("AI ANALYSIS STARTED")
+
+    start_time = time.perf_counter()
+
+    start_time = time.perf_counter()
 
     response = ollama.chat(
         model="llama3.2:3b",
@@ -228,11 +236,10 @@ def analyze_contract_with_ai(contract_text: str):
                             "clause": "Actual clause text",
                             "risk_level": "high",
                             "explanation": {
-                                "why_flagged": "Reason",
-                                "potential_impact": "Possible impact",
-                                "recommendation": "Suggested improvement"
-                            }
-                        }
+                               "why_flagged": "Brief reason in one sentence",
+                               "potential_impact": "Brief impact in one sentence",
+                               "recommendation": "One practical recommendation"
+}
                     ]
                 }
 
@@ -248,12 +255,32 @@ def analyze_contract_with_ai(contract_text: str):
             }
         ],
         format="json",
-        options={"temperature": 0.1}
+        options={
+            "temperature": 0.1,
+            "num_predict": 700
+},
+keep_alive="10m"
     )
+    print("OLLAMA RESPONSE RECEIVED")
+    end_time = time.perf_counter()
+    print(f"AI Analysis Time: {end_time - start_time:.2f} seconds")
+    
 
     result = json.loads(response.message.content)
+    detected_clauses = result.get("detected_clauses", [])
+    valid_levels = {"high", "medium", "low"}
 
-    return result.get("detected_clauses", [])
+    for item in detected_clauses:
+         level = item.get("risk_level", "medium").lower()
+
+         if level not in valid_levels:
+             level = "medium"
+
+         item["risk_level"] = level
+
+    return detected_clauses
+
+    
 
 # POST API for PDF upload
 # POST API for PDF upload
@@ -305,6 +332,7 @@ async def upload_pdf(file: UploadFile = File(...)):
 
             try:
               detected_clauses = analyze_contract_with_ai(extracted_text)
+              
             except Exception:
                logger.exception("Local AI analysis failed. Using keyword-based fallback.")
                detected_clauses = detect_risks(extracted_text)
@@ -438,6 +466,32 @@ def get_document_details(document_id: int):
         )
 
         return result
+
+    finally:
+        connection.close()
+# DELETE API for document history
+@app.delete("/documents/{document_id}")
+def delete_document(document_id: int):
+
+    connection = get_db_connection()
+
+    try:
+        cursor = connection.execute(
+            "DELETE FROM documents WHERE id = ?",
+            (document_id,)
+        )
+
+        connection.commit()
+
+        if cursor.rowcount == 0:
+            raise HTTPException(
+                status_code=404,
+                detail="Document not found."
+            )
+
+        return {
+            "message": "Document deleted successfully."
+        }
 
     finally:
         connection.close()
