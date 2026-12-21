@@ -5,6 +5,7 @@ import DocumentComparison from "./DocumentComparison";
 import MissingClauseDetection from "./MissingClauseDetection";
 import ConflictingClauseDetection from "./ConflictingClauseDetection";
 import ObligationsDetection from "./ObligationsDetection";
+import HowItWorks from "./HowItWorks";
 
 interface AnalysisResult {
   filename: string
@@ -121,6 +122,7 @@ function App() {
   <a href="#conflict-section">Conflicts</a>
   <a href="#obligations-section">Obligations</a>
 </nav>
+<HowItWorks />
       <header id="upload-section" className="header">
         <div>
           <h1>ClauseGuard</h1>

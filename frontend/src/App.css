@@ -1276,3 +1276,66 @@ html {
 #obligations-section {
   scroll-margin-top: 110px;
 }
+/* How It Works */
+.how-it-works {
+  margin-top: 30px;
+  padding: 35px 28px;
+  background: linear-gradient(135deg, #fff7f9, #ffffff);
+  border: 1px solid #f0d5dc;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(70, 24, 37, 0.05);
+}
+
+.how-it-works h2 {
+  color: #670626;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.section-description {
+  color: #765d61;
+  margin-bottom: 28px;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step-card {
+  padding: 25px;
+  background: white;
+  border: 1px solid #f0d5dc;
+  border-radius: 16px;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(103, 6, 38, 0.1);
+}
+
+.step-number {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #8d2045;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.step-card h3 {
+  color: #670626;
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  color: #765d61;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .steps-container {
+    grid-template-columns: 1fr;
+  }
+}
