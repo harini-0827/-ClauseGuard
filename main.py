@@ -521,3 +521,32 @@ def detect_conflicting_clauses(request: ComparisonRequest):
         "conflicting_clauses": detected_conflicts,
         "total_conflicts": len(detected_conflicts)
     }
+# POST API for obligations and deadlines detection
+@app.post("/detect-obligations")
+def detect_obligations(request: ComparisonRequest):
+
+    import re
+
+    contract_text = request.original_text
+
+    patterns = [
+        r".{0,100}(?:must|shall|required to|obligated to).{0,150}",
+        r".{0,100}(?:within \d+ days|within \d+ months|within \d+ years).{0,150}",
+        r".{0,100}(?:deadline|due date|notice period).{0,150}"
+    ]
+
+    obligations = []
+
+    for pattern in patterns:
+        matches = re.findall(pattern, contract_text, re.IGNORECASE)
+
+        for match in matches:
+            cleaned_match = " ".join(match.split())
+
+            if cleaned_match not in obligations:
+                obligations.append(cleaned_match)
+
+    return {
+        "obligations": obligations,
+        "total_obligations": len(obligations)
+    }
