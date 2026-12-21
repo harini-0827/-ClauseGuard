@@ -1,6 +1,5 @@
 import ollama
 import os
-from dotenv import load_dotenv
 import json
 from io import BytesIO
 from reportlab.lib.pagesizes import A4
