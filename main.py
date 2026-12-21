@@ -470,3 +470,54 @@ def detect_missing_clauses(request: ComparisonRequest):
         "missing_clauses": missing_clauses,
         "total_missing_clauses": len(missing_clauses)
     }
+# POST API for conflicting clause detection
+@app.post("/detect-conflicting-clauses")
+def detect_conflicting_clauses(request: ComparisonRequest):
+
+    conflict_pairs = [
+        {
+            "clause_1": "Payment must be made within 30 days.",
+            "clause_2": "Payment must be made within 60 days.",
+            "keywords_1": ["30 days"],
+            "keywords_2": ["60 days"]
+        },
+        {
+            "clause_1": "The agreement can be terminated immediately.",
+            "clause_2": "The agreement requires 30 days notice before termination.",
+            "keywords_1": ["immediately"],
+            "keywords_2": ["30 days notice"]
+        },
+        {
+            "clause_1": "Confidential information may be shared freely.",
+            "clause_2": "Confidential information must not be disclosed.",
+            "keywords_1": ["shared freely"],
+            "keywords_2": ["must not be disclosed"]
+        }
+    ]
+
+    contract_text = request.original_text.lower()
+
+    detected_conflicts = []
+
+    for pair in conflict_pairs:
+
+        has_first = any(
+            keyword in contract_text
+            for keyword in pair["keywords_1"]
+        )
+
+        has_second = any(
+            keyword in contract_text
+            for keyword in pair["keywords_2"]
+        )
+
+        if has_first and has_second:
+            detected_conflicts.append({
+                "clause_1": pair["clause_1"],
+                "clause_2": pair["clause_2"]
+            })
+
+    return {
+        "conflicting_clauses": detected_conflicts,
+        "total_conflicts": len(detected_conflicts)
+    }

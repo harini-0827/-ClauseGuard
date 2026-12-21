@@ -3,6 +3,7 @@ import './App.css'
 import DocumentHistory from "./DocumentHistory";
 import DocumentComparison from "./DocumentComparison";
 import MissingClauseDetection from "./MissingClauseDetection";
+import ConflictingClauseDetection from "./ConflictingClauseDetection";
 
 interface AnalysisResult {
   filename: string
@@ -381,6 +382,7 @@ function App() {
 
 <DocumentComparison />
 <MissingClauseDetection />
+<ConflictingClauseDetection />
 
 <footer className="legal-disclaimer">
   <div className="disclaimer-icon">⚖️</div>

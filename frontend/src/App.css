@@ -1071,7 +1071,7 @@
   color: white;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(103, 6, 38, 0.2);
+  box-shadow: 0 8px 22px rgba(113, 17, 49, 0.2);
   transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
@@ -1092,4 +1092,73 @@
   border-radius: 10px;
   color: #670626;
   font-weight: 600;
+}
+/* Conflicting Clause Detection */
+.conflict-detection {
+  margin-top: 35px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(70, 24, 37, 0.06);
+}
+
+.conflict-detection h2 {
+  color: #670626;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.conflict-detection > p {
+  color: #765d61;
+  margin-bottom: 20px;
+}
+
+.conflict-detection textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px;
+  border: 1px solid #e5cbd3;
+  border-radius: 12px;
+  resize: vertical;
+  font: inherit;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+.conflict-detection button {
+  margin-top: 16px;
+  padding: 14px 22px;
+  border: 1px solid #9d4561;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #8d2045, #51051e);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(103, 6, 38, 0.2);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.conflict-detection button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(103, 6, 38, 0.28);
+}
+
+.conflict-card {
+  margin-top: 14px;
+  padding: 18px;
+  background: #fff1f4;
+  border: 1px solid #f0d5dc;
+  border-radius: 12px;
+}
+
+.conflict-card h4 {
+  color: #670626;
+  margin-bottom: 12px;
+}
+
+.conflict-card p {
+  color: #765d61;
+  margin-top: 8px;
+  line-height: 1.6;
 }
