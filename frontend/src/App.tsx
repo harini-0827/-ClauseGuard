@@ -218,40 +218,48 @@ function App() {
         </div>
       </section>
 
-      {result && (
-        <section className="welcome">
-          <h2>Analysis Results</h2>
-          <p><strong>Filename:</strong> {result.filename}</p>
-          <p><strong>Total Pages:</strong> {result.total_pages}</p>
-          <p><strong>Word Count:</strong> {result.word_count}</p>
-          <p>
-            <strong>Total Risks Detected:</strong>{' '}
-            {result.total_risks_detected}
-          </p>
+     {result && (
+  <section className="welcome analysis-results">
+    <h2>Analysis Results</h2>
 
-          <h3>Detected Risk Clauses</h3>
-          {result.detected_clauses.length > 0 ? (
-            result.detected_clauses.map((clause, index) => (
-              <div
-  key={index}
-  className={`risk-clause risk-${clause.risk_level.toLowerCase()}`}
->
-  <span className="risk-badge">
-    {clause.risk_level.toUpperCase()} RISK
-  </span>
-  <p><strong>Clause:</strong> {clause.clause}</p>
-</div>
-            ))
-          ) : (
-            <p>No predefined risk keywords detected.</p>
-          )}
+    <div className="result-details">
+      <h3>Document Details</h3>
+      <p><strong>Filename:</strong> {result.filename}</p>
+      <p><strong>Total Pages:</strong> {result.total_pages}</p>
+      <p><strong>Word Count:</strong> {result.word_count}</p>
+      <p>
+        <strong>Total Risks Detected:</strong>{' '}
+        {result.total_risks_detected}
+      </p>
+    </div>
 
-          <h3>Extracted Contract Text</h3>
-         <pre className="contract-text">
-  {result.extracted_text}
-</pre>
-        </section>
+    <div className="result-section">
+      <h3>Detected Risk Clauses</h3>
+      {result.detected_clauses.length > 0 ? (
+        result.detected_clauses.map((clause, index) => (
+          <div
+            key={index}
+            className={`risk-clause risk-${clause.risk_level.toLowerCase()}`}
+          >
+            <span className="risk-badge">
+              {clause.risk_level.toUpperCase()} RISK
+            </span>
+            <p><strong>Clause:</strong> {clause.clause}</p>
+          </div>
+        ))
+      ) : (
+        <p>No predefined risk keywords detected.</p>
       )}
+    </div>
+
+    <div className="result-section">
+      <h3>Extracted Contract Text</h3>
+      <pre className="contract-text">
+        {result.extracted_text}
+      </pre>
+    </div>
+  </section>
+)}
 
       {!result && (
         <section className="welcome">

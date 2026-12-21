@@ -345,3 +345,64 @@
   background: #d9f7e8;
   color: #16734e;
 }
+/* Upload area */
+.drop-zone {
+  padding: clamp(32px, 5vw, 64px) 24px;
+  border: 1.5px dashed #b76b83;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff, #fff5f8);
+  box-shadow: 0 12px 36px rgba(70, 24, 37, 0.1);
+}
+
+.drop-zone .pdf-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+}
+
+.drop-zone strong {
+  font-size: clamp(20px, 2.5vw, 26px);
+  line-height: 1.3;
+}
+
+.drop-zone span {
+  color: #765d61;
+  font-size: 15px;
+}
+
+.drop-zone:hover,
+.drop-zone.is-dragging {
+  border-color: #8d2045;
+  background: #fff5f8;
+  box-shadow: 0 16px 40px rgba(103, 6, 38, 0.16);
+}
+/* Analysis results */
+.analysis-results > h2 {
+  margin-bottom: 24px;
+}
+
+.result-details,
+.result-section {
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #ead9d4;
+  border-radius: 18px;
+  background: #fffaf6;
+}
+
+.result-details h3,
+.result-section h3 {
+  margin: 0 0 16px;
+  color: #670626;
+  font-size: 20px;
+}
+
+.result-details p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.result-section .contract-text {
+  margin: 0;
+  background: #fff;
+}
