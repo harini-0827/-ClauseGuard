@@ -1,11 +1,47 @@
+import json
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from pydantic import BaseModel
 from pypdf import PdfReader
 from io import BytesIO
 from fastapi.middleware.cors import CORSMiddleware
+import sqlite3
+from datetime import datetime
 import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+# Database connection
+def get_db_connection():
+    connection = sqlite3.connect("clauseguard.db")
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+# Create documents table
+def init_db():
+    connection = get_db_connection()
+
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS documents (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            filename TEXT NOT NULL,
+            upload_date TEXT NOT NULL,
+            total_pages INTEGER,
+            word_count INTEGER,
+            total_risks_detected INTEGER,
+            high_risks INTEGER,
+            medium_risks INTEGER,
+            low_risks INTEGER,
+            extracted_text TEXT,
+            analysis_data TEXT
+        )
+    """)
+
+    connection.commit()
+    connection.close()
+
+
+init_db()
+
 
 app = FastAPI(
     title="ClauseGuard API",
@@ -230,6 +266,43 @@ async def upload_pdf(file: UploadFile = File(...)):
                     if clause["risk_level"] == "low"
                 )
             }
+            # Save document analysis to database
+                        # Save document analysis to database
+            connection = get_db_connection()
+
+            try:
+                connection.execute("""
+                    INSERT INTO documents (
+                        filename,
+                        upload_date,
+                        total_pages,
+                        word_count,
+                        total_risks_detected,
+                        high_risks,
+                        medium_risks,
+                        low_risks,
+                        extracted_text,
+                        analysis_data
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (
+                    file.filename,
+                    datetime.now().isoformat(),
+                    len(pdf.pages),
+                    len(extracted_text.split()),
+                    len(detected_clauses),
+                    risk_summary["high"],
+                    risk_summary["medium"],
+                    risk_summary["low"],
+                    extracted_text,
+                    json.dumps(detected_clauses)
+                ))
+
+                connection.commit()
+
+            finally:
+                connection.close()
+
 
             return {
                 "filename": file.filename,
@@ -253,3 +326,60 @@ async def upload_pdf(file: UploadFile = File(...)):
     finally:
         # Step 7: Always close the uploaded file
         await file.close()
+
+# GET API for document history
+@app.get("/documents")
+def get_documents():
+
+    connection = get_db_connection()
+
+    try:
+        documents = connection.execute("""
+            SELECT
+                id,
+                filename,
+                upload_date,
+                total_pages,
+                word_count,
+                total_risks_detected,
+                high_risks,
+                medium_risks,
+                low_risks
+            FROM documents
+            ORDER BY id DESC
+        """).fetchall()
+
+        return {
+            "total_documents": len(documents),
+            "documents": [dict(document) for document in documents]
+        }
+
+    finally:
+        connection.close()
+# GET API for individual document details
+@app.get("/documents/{document_id}")
+def get_document_details(document_id: int):
+
+    connection = get_db_connection()
+
+    try:
+        document = connection.execute(
+            "SELECT * FROM documents WHERE id = ?",
+            (document_id,)
+        ).fetchone()
+
+        if document is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Document not found."
+            )
+
+        result = dict(document)
+        result["analysis_data"] = json.loads(
+            result["analysis_data"]
+        )
+
+        return result
+
+    finally:
+        connection.close()

@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type DragEvent } from 'react'
 import './App.css'
+import DocumentHistory from "./DocumentHistory";
 
 interface AnalysisResult {
   filename: string
@@ -374,6 +375,7 @@ function App() {
           </p>
         </section>
       )}
+            <DocumentHistory />
       <footer className="legal-disclaimer">
   <div className="disclaimer-icon">⚖️</div>
 
