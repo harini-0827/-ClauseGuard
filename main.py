@@ -3,6 +3,9 @@ from pydantic import BaseModel
 from pypdf import PdfReader
 from io import BytesIO
 from fastapi.middleware.cors import CORSMiddleware
+import logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="ClauseGuard API",
@@ -195,6 +198,12 @@ async def upload_pdf(file: UploadFile = File(...)):
                 status_code=400,
                 detail="Uploaded PDF is empty."
             )
+        # Validate actual PDF file content
+        if not pdf_content.startswith(b"%PDF-"):
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid PDF file. Please upload a valid PDF."
+            )
 
         # Step 6: Extract PDF text and analyze clauses
         try:
@@ -233,10 +242,12 @@ async def upload_pdf(file: UploadFile = File(...)):
                 "status": "PDF processed successfully"
             }
 
-        except Exception:
+        except Exception as e:
+            logger.exception("PDF processing failed")
+
             raise HTTPException(
                 status_code=400,
-                detail="Unable to read this PDF file."
+                detail="Unable to read or process this PDF file."
             )
 
     finally:
