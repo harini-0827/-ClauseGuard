@@ -442,3 +442,31 @@ def compare_documents(request: ComparisonRequest):
         "original_risk_summary": original_risk_summary,
         "modified_risk_summary": modified_risk_summary
     }
+# POST API for missing clause detection
+@app.post("/detect-missing-clauses")
+def detect_missing_clauses(request: ComparisonRequest):
+
+    required_clauses = {
+        "Confidentiality": ["confidentiality", "confidential information"],
+        "Termination": ["termination", "terminate"],
+        "Payment Terms": ["payment", "invoice"],
+        "Dispute Resolution": ["dispute resolution", "arbitration"],
+        "Governing Law": ["governing law", "jurisdiction"],
+        "Liability": ["liability", "liable"],
+        "Intellectual Property": ["intellectual property", "copyright"],
+        "Force Majeure": ["force majeure", "unforeseen circumstances"]
+    }
+
+    contract_text = request.original_text.lower()
+
+    missing_clauses = []
+
+    for clause_name, keywords in required_clauses.items():
+
+        if not any(keyword in contract_text for keyword in keywords):
+            missing_clauses.append(clause_name)
+
+    return {
+        "missing_clauses": missing_clauses,
+        "total_missing_clauses": len(missing_clauses)
+    }

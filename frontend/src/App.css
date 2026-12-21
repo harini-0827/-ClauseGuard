@@ -1019,3 +1019,77 @@
   margin: 6px 0;
   color: #765d61;
 }
+.comparison-summary {
+  margin-top: 12px;
+  padding: 14px 18px;
+  background: #fff1f4;
+  border-left: 4px solid #8d2045;
+  border-radius: 8px;
+  color: #670626;
+  font-weight: 600;
+  line-height: 1.6;
+}
+/* Missing Clause Detection */
+.missing-clause-section {
+  margin-top: 35px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(70, 24, 37, 0.06);
+}
+
+.missing-clause-section h2 {
+  color: #670626;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.missing-clause-section > p {
+  color: #765d61;
+  margin-bottom: 20px;
+}
+
+.missing-clause-section textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px;
+  border: 1px solid #e5cbd3;
+  border-radius: 12px;
+  resize: vertical;
+  font: inherit;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+.missing-clause-section button {
+  margin-top: 16px;
+  padding: 14px 22px;
+  border: 1px solid #9d4561;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #8d2045, #51051e);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(103, 6, 38, 0.2);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.missing-clause-section button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(103, 6, 38, 0.28);
+}
+
+.missing-clause-results {
+  margin-top: 24px;
+}
+
+.missing-clause-card {
+  margin-top: 10px;
+  padding: 14px 18px;
+  background: #fff1f4;
+  border: 1px solid #f0d5dc;
+  border-radius: 10px;
+  color: #670626;
+  font-weight: 600;
+}

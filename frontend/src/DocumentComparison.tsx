@@ -103,6 +103,11 @@ function DocumentComparison() {
         <div className="comparison-results">
           <h3>Comparison Results</h3>
           <p>Total Changes: {result.total_changes}</p>
+          <p className="comparison-summary">
+  {result.total_changes === 0
+    ? "Both contract versions are identical."
+    : `${result.total_changes} changes detected between the two contract versions.`}
+</p>
           <div className="risk-comparison">
   <h4>Risk Analysis Comparison</h4>
   <p>

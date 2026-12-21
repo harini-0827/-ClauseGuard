@@ -2,6 +2,7 @@ import { useState, type ChangeEvent, type DragEvent } from 'react'
 import './App.css'
 import DocumentHistory from "./DocumentHistory";
 import DocumentComparison from "./DocumentComparison";
+import MissingClauseDetection from "./MissingClauseDetection";
 
 interface AnalysisResult {
   filename: string
@@ -379,6 +380,7 @@ function App() {
             <DocumentHistory />
 
 <DocumentComparison />
+<MissingClauseDetection />
 
 <footer className="legal-disclaimer">
   <div className="disclaimer-icon">⚖️</div>
