@@ -112,7 +112,39 @@ function App() {
       setLoading(false)
     }
   }
+  const handleDownloadReport = async () => {
+    if (!result) return;
 
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/download-report",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(result),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Report generation failed.");
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "ClauseGuard_Report.pdf";
+      link.click();
+
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Report download failed:", error);
+      setError("Unable to download the analysis report.");
+    }
+  };
   return (
     <main className="dashboard">
       <nav className="dashboard-nav">
@@ -213,6 +245,14 @@ function App() {
   <p className="analysis-status" role="status">
     Analysis complete. Use <strong>Upload Contract</strong> to choose another PDF.
   </p>
+)}
+{result && (
+  <button
+    className="download-report-button"
+    onClick={handleDownloadReport}
+  >
+    Download Analysis Report
+  </button>
 )}
         </section>
       )}
@@ -391,7 +431,10 @@ function App() {
         </section>
       )}
       {selectedFile && (
-  <PDFViewer file={selectedFile} />
+  <PDFViewer
+    file={selectedFile}
+    clauses={result?.detected_clauses || []}
+  />
 )}
             <DocumentHistory />
 

@@ -1,4 +1,9 @@
 import json
+from io import BytesIO
+from reportlab.lib.pagesizes import A4
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from reportlab.lib.styles import getSampleStyleSheet
+from fastapi.responses import StreamingResponse
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from pydantic import BaseModel
 from pypdf import PdfReader
@@ -550,3 +555,100 @@ def detect_obligations(request: ComparisonRequest):
         "obligations": obligations,
         "total_obligations": len(obligations)
     }
+# POST API for downloadable analysis report
+@app.post("/download-report")
+def download_report(report_data: dict):
+
+    from html import escape
+    from datetime import datetime
+
+    buffer = BytesIO()
+
+    pdf = SimpleDocTemplate(
+        buffer,
+        pagesize=A4
+    )
+
+    styles = getSampleStyleSheet()
+    content = []
+
+    content.append(
+        Paragraph("ClauseGuard - Contract Analysis Report", styles["Title"])
+    )
+
+    content.append(Spacer(1, 20))
+
+    content.append(
+        Paragraph(
+            f"Filename: {escape(str(report_data.get('filename', 'Unknown')))}",
+            styles["Normal"]
+        )
+    )
+
+    content.append(
+        Paragraph(
+            f"Generated: {datetime.now().strftime('%d-%m-%Y %H:%M')}",
+            styles["Normal"]
+        )
+    )
+
+    content.append(Spacer(1, 20))
+
+    content.append(Paragraph("Risk Summary", styles["Heading2"]))
+
+    summary = report_data.get("risk_summary", {})
+
+    for level in ["high", "medium", "low"]:
+        content.append(
+            Paragraph(
+                f"{level.title()} Risks: {summary.get(level, 0)}",
+                styles["Normal"]
+            )
+        )
+
+    content.append(Spacer(1, 20))
+
+    content.append(Paragraph("Detected Risk Clauses", styles["Heading2"]))
+
+    for index, clause in enumerate(
+        report_data.get("detected_clauses", []), 1
+    ):
+        content.append(
+            Paragraph(f"{index}. {escape(str(clause.get('clause', '')))}",
+                      styles["Heading3"])
+        )
+
+        content.append(
+            Paragraph(
+                f"Risk Level: {escape(str(clause.get('risk_level', 'Unknown')))}",
+                styles["Normal"]
+            )
+        )
+
+        explanation = clause.get("explanation", {})
+
+        for key, label in [
+            ("why_flagged", "Why Flagged"),
+            ("potential_impact", "Potential Impact"),
+            ("recommendation", "Recommendation")
+        ]:
+            content.append(
+                Paragraph(
+                    f"<b>{label}:</b> {escape(str(explanation.get(key, 'Not available')))}",
+                    styles["Normal"]
+                )
+            )
+
+        content.append(Spacer(1, 12))
+
+    pdf.build(content)
+
+    buffer.seek(0)
+
+    return StreamingResponse(
+        buffer,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": 'attachment; filename="ClauseGuard_Report.pdf"'
+        }
+    )
