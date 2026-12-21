@@ -304,7 +304,11 @@ async def upload_pdf(file: UploadFile = File(...)):
             for page in pdf.pages:
                 extracted_text += page.extract_text() or ""
 
-            detected_clauses = analyze_contract_with_ai(extracted_text)
+            try:
+              detected_clauses = analyze_contract_with_ai(extracted_text)
+            except Exception:
+               logger.exception("Local AI analysis failed. Using keyword-based fallback.")
+               detected_clauses = detect_risks(extracted_text)
 
             risk_summary = {
                 "high": sum(
