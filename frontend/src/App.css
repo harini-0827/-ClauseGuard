@@ -459,3 +459,110 @@
   font-size: 15px;
   line-height: 1.5;
 }
+/* Premium Document Overview */
+
+.document-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #ead9d4;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffffff, #fff7f5);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(70, 24, 37, 0.09);
+}
+
+.overview-card span {
+  color: #876d71;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.overview-card strong {
+  color: #670626;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .document-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .document-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-card {
+    transition: none;
+  }
+}
+/* Premium Risk Analysis Section */
+
+.result-section {
+  margin-top: 28px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid #ead9d4;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 28px rgba(70, 24, 37, 0.05);
+}
+
+.result-section h3 {
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0e4e1;
+  color: #670626;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+
+.risk-clause {
+  padding: 24px;
+  margin: 16px 0;
+  border-radius: 16px;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.risk-clause:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(70, 24, 37, 0.09);
+}
+
+.risk-clause p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #443438;
+  overflow-wrap: anywhere;
+}
+
+.risk-badge {
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .risk-clause {
+    transition: none;
+  }
+}

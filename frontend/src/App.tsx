@@ -229,15 +229,30 @@ function App() {
     <h2>Analysis Results</h2>
 
     <div className="result-details">
-      <h3>Document Details</h3>
-      <p><strong>Filename:</strong> {result.filename}</p>
-      <p><strong>Total Pages:</strong> {result.total_pages}</p>
-      <p><strong>Word Count:</strong> {result.word_count}</p>
-      <p>
-        <strong>Total Risks Detected:</strong>{' '}
-        {result.total_risks_detected}
-      </p>
+  <h3>Document Overview</h3>
+
+  <div className="document-overview">
+    <div className="overview-card">
+      <span>Document Name</span>
+      <strong>{result.filename}</strong>
     </div>
+
+    <div className="overview-card">
+      <span>Total Pages</span>
+      <strong>{result.total_pages}</strong>
+    </div>
+
+    <div className="overview-card">
+      <span>Word Count</span>
+      <strong>{result.word_count.toLocaleString()}</strong>
+    </div>
+
+    <div className="overview-card">
+      <span>Risks Detected</span>
+      <strong>{result.total_risks_detected}</strong>
+    </div>
+  </div>
+</div>
 
     <div className="result-section">
       <h3>Detected Risk Clauses</h3>
