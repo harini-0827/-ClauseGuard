@@ -227,6 +227,65 @@ function App() {
      {result && (
   <section className="welcome analysis-results">
     <h2>Analysis Results</h2>
+    <div className="risk-distribution">
+  <h3>Risk Distribution</h3>
+
+  <div className="distribution-bar">
+    {result.total_risks_detected > 0 && (
+      <>
+        <div
+          className="distribution-high"
+          style={{
+            width: `${(result.risk_summary.high / result.total_risks_detected) * 100}%`
+          }}
+        />
+
+        <div
+          className="distribution-medium"
+          style={{
+            width: `${(result.risk_summary.medium / result.total_risks_detected) * 100}%`
+          }}
+        />
+
+        <div
+          className="distribution-low"
+          style={{
+            width: `${(result.risk_summary.low / result.total_risks_detected) * 100}%`
+          }}
+        />
+      </>
+    )}
+  </div>
+
+  <div className="distribution-legend">
+    <span>🔴 High: {result.risk_summary.high}</span>
+    <span>🟡 Medium: {result.risk_summary.medium}</span>
+    <span>🟢 Low: {result.risk_summary.low}</span>
+  </div>
+</div>
+    <div className={`analysis-summary ${
+  result.risk_summary.high > 0
+    ? 'summary-high'
+    : result.total_risks_detected > 0
+      ? 'summary-warning'
+      : 'summary-success'
+}`}>
+  <h3>
+    {result.risk_summary.high > 0
+      ? 'High-Risk Clauses Identified'
+      : result.total_risks_detected > 0
+        ? 'Potential Risks Identified'
+        : 'No Predefined Risks Detected'}
+  </h3>
+
+  <p>
+    {result.risk_summary.high > 0
+      ? `We identified ${result.risk_summary.high} high-risk clause(s). Review them carefully before proceeding.`
+      : result.total_risks_detected > 0
+        ? `We identified ${result.total_risks_detected} potential risk(s). Review the detected clauses carefully.`
+        : 'No predefined risk keywords were detected in this document.'}
+  </p>
+</div>
 
     <div className="result-details">
   <h3>Document Overview</h3>
