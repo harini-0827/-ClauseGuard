@@ -785,30 +785,106 @@ def compare_documents(request: ComparisonRequest):
 @app.post("/detect-missing-clauses")
 def detect_missing_clauses(request: ComparisonRequest):
 
-    required_clauses = {
-        "Confidentiality": ["confidentiality", "confidential information"],
-        "Termination": ["termination", "terminate"],
-        "Payment Terms": ["payment", "invoice"],
-        "Dispute Resolution": ["dispute resolution", "arbitration"],
-        "Governing Law": ["governing law", "jurisdiction"],
-        "Liability": ["liability", "liable"],
-        "Intellectual Property": ["intellectual property", "copyright"],
-        "Force Majeure": ["force majeure", "unforeseen circumstances"]
+    contract_text = " ".join(request.original_text.lower().split())
+
+    clause_patterns = {
+        "Confidentiality": [
+            "confidentiality", "confidential information",
+            "non-disclosure", "nondisclosure", "non disclosure"
+        ],
+        "Termination": [
+            "termination", "terminate", "termination for convenience",
+            "termination for cause"
+        ],
+        "Payment Terms": [
+            "payment terms", "payment shall", "invoice",
+            "due date", "late payment"
+        ],
+        "Dispute Resolution": [
+            "dispute resolution", "arbitration",
+            "mediation", "disputes shall"
+        ],
+        "Governing Law": [
+            "governing law", "governed by the laws of",
+            "laws of the state", "laws of india"
+        ],
+        "Liability": [
+            "limitation of liability", "limitation on liability",
+            "liable", "liability"
+        ],
+        "Intellectual Property": [
+            "intellectual property", "copyright",
+            "ownership of intellectual property", "ip rights"
+        ],
+        "Force Majeure": [
+            "force majeure", "events beyond reasonable control",
+            "beyond the reasonable control"
+        ],
+        "Indemnification": [
+            "indemnification", "indemnify",
+            "indemnified", "hold harmless"
+        ],
+        "Data Protection and Privacy": [
+            "data protection", "personal data",
+            "privacy policy", "data privacy",
+            "data processing"
+        ],
+        "Notices": [
+            "notices", "written notice",
+            "notice shall be", "notice address"
+        ],
+        "Severability": [
+            "severability", "severable",
+            "invalid or unenforceable provision"
+        ],
+        "Amendments": [
+            "amendment", "amended in writing",
+            "modification of this agreement"
+        ],
+        "Waiver": [
+            "waiver", "waive", "failure to enforce"
+        ],
+        "Assignment": [
+            "assignment", "assign this agreement",
+            "transfer of rights"
+        ],
+        "Entire Agreement": [
+            "entire agreement", "whole agreement",
+            "supersedes all prior agreements"
+        ],
+        "Warranties and Representations": [
+            "representations and warranties",
+            "warrants that", "represents that"
+        ],
+        "Survival": [
+            "survival", "survive termination",
+            "survive expiration"
+        ]
     }
 
-    contract_text = request.original_text.lower()
-
     missing_clauses = []
+    detected_clauses = []
 
-    for clause_name, keywords in required_clauses.items():
+    for clause_name, keywords in clause_patterns.items():
 
-        if not any(keyword in contract_text for keyword in keywords):
+        if any(keyword in contract_text for keyword in keywords):
+            detected_clauses.append(clause_name)
+        else:
             missing_clauses.append(clause_name)
 
     return {
         "missing_clauses": missing_clauses,
-        "total_missing_clauses": len(missing_clauses)
+        "total_missing_clauses": len(missing_clauses),
+        "detected_clauses": detected_clauses,
+        "total_detected_clauses": len(detected_clauses),
+        "total_clauses_checked": len(clause_patterns),
+        "analysis_note": (
+            "Keyword-based preliminary screening only. "
+            "A clause not detected by these keywords may still "
+            "be present under different wording. Legal review is recommended."
+        )
     }
+
 # POST API for conflicting clause detection
 @app.post("/detect-conflicting-clauses")
 def detect_conflicting_clauses(request: ComparisonRequest):
