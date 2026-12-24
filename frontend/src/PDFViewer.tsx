@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Component, useState } from "react";
+import type { ReactNode } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -16,9 +17,34 @@ interface PDFViewerProps {
     risk_level: string;
   }[];
 }
+class PDFErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="error-message" role="alert">
+          <h3>Unable to display PDF</h3>
+          <p>This file is corrupted or is not a valid PDF.</p>
+          <p>Please upload a valid PDF document.</p>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
 
 function PDFViewer({ file, clauses = [] }: PDFViewerProps) {
   const [numPages, setNumPages] = useState<number>(0);
+  const [pdfError, setPdfError] = useState<string>("");
 
   const highlightRisk = ({ str }: { str: string }) => {
     const normalizedText = str.trim().toLowerCase();
@@ -49,28 +75,47 @@ function PDFViewer({ file, clauses = [] }: PDFViewerProps) {
   };
 
   return (
+      <PDFErrorBoundary>
     <section className="pdf-viewer">
       <h2>PDF Document Viewer</h2>
 
-      <Document
-        file={file}
-        onLoadSuccess={({ numPages }) => setNumPages(numPages)}
-        onLoadError={(error) =>
-          console.error("PDF loading failed:", error)
-        }
-        loading={<p>Loading PDF...</p>}
-      >
-        {Array.from(new Array(numPages), (_, index) => (
-          <div className="pdf-page" key={`page_${index + 1}`}>
-            <Page
-              pageNumber={index + 1}
-              width={650}
-              customTextRenderer={highlightRisk}
-            />
-          </div>
-        ))}
-      </Document>
+      {pdfError ? (
+        <div className="error-message" role="alert">
+          <h3>Unable to display PDF</h3>
+          <p>{pdfError}</p>
+          <p>Please upload a valid PDF document.</p>
+        </div>
+      ) : (
+        <Document
+          file={file}
+          onLoadSuccess={({ numPages }) => {
+            setNumPages(numPages);
+            setPdfError("");
+          }}
+          onLoadError={(error) => {
+  console.error("PDF loading failed:", error);
+  setPdfError("This PDF is empty or invalid. Please upload a valid PDF.");
+}}
+          loading={<p>Loading PDF...</p>}
+          error={
+            <p className="error-message">
+              Unable to load PDF. Please try another file.
+            </p>
+          }
+        >
+          {Array.from(new Array(numPages), (_, index) => (
+            <div className="pdf-page" key={`page_${index + 1}`}>
+              <Page
+                pageNumber={index + 1}
+                width={650}
+                customTextRenderer={highlightRisk}
+              />
+            </div>
+          ))}
+        </Document>
+      )}
     </section>
+     </PDFErrorBoundary>
   );
 }
 

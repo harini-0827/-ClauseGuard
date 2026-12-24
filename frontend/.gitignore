@@ -26,3 +26,23 @@ dist-ssr
 __pycache__/
 *.pyc
 .env
+# Large CUAD dataset files
+datasets/cuad/cuad_data.zip
+datasets/cuad/cuad_evaluation.json
+datasets/cuad/cuad_predictions*.json
+datasets/cuad/cuad_metrics*.json
+datasets/cuad/centrack_baseline_test.json
+datasets/cuad/extracted/
+datasets/cuad/processed/
+
+# Indian contract source documents
+datasets/indian_contracts/raw/
+
+# Generated Indian contract data
+datasets/indian_contracts/processed/indian_contracts.json
+datasets/indian_contracts/processed/indian_clauses.json
+datasets/indian_contracts/processed/indian_clauses_cleaned.json
+datasets/indian_contracts/processed/indian_clauses_classified.json
+
+# Temporary test files
+invalid_pdf_test.pdf

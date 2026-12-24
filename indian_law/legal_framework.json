@@ -1,0 +1,123 @@
+
+{
+  "version": "1.0",
+  "jurisdiction": "India",
+  "frameworks": [
+    {
+      "act": "Indian Contract Act, 1872",
+      "official_source": "https://www.indiacode.nic.in/handle/123456789/12845",
+      "rules": [
+        {
+          "section": "10",
+          "topic": "Valid contracts",
+          "clause_categories": ["All"],
+          "review_focus": "Free consent, competent parties, lawful consideration and lawful object.",
+          "review_type": "legal_review"
+        },
+        {
+          "section": "14-19",
+          "topic": "Free consent",
+          "clause_categories": ["All"],
+          "review_focus": "Look for indicators of coercion, undue influence, fraud or misrepresentation.",
+          "review_type": "potential_concern"
+        },
+        {
+          "section": "23",
+          "topic": "Lawful consideration and object",
+          "clause_categories": ["All"],
+          "review_focus": "Review whether the consideration or contractual object may be unlawful.",
+          "review_type": "potential_concern"
+        },
+        {
+          "section": "27",
+          "topic": "Restraint of trade",
+          "clause_categories": ["Non-Compete", "Restrictive Covenants"],
+          "review_focus": "Review restrictions on carrying on a lawful profession, trade or business, subject to statutory exceptions and applicable law.",
+          "review_type": "potential_concern"
+        },
+        {
+          "section": "73-74",
+          "topic": "Compensation for breach",
+          "clause_categories": ["Liquidated Damages", "Termination", "Limitation of Liability"],
+          "review_focus": "Review compensation provisions, stipulated sums and loss arising from breach.",
+          "review_type": "legal_review"
+        },
+        {
+          "section": "124-125",
+          "topic": "Contract of indemnity",
+          "clause_categories": ["Indemnification"],
+          "review_focus": "Review the scope of indemnity, covered losses and indemnity-holder rights.",
+          "review_type": "legal_review"
+        }
+      ]
+    },
+    {
+      "act": "Arbitration and Conciliation Act, 1996",
+      "official_source": "https://www.indiacode.nic.in/handle/123456789/1978",
+      "rules": [
+        {
+          "section": "7",
+          "topic": "Arbitration agreement",
+          "clause_categories": ["Dispute Resolution", "Arbitration"],
+          "review_focus": "Review whether the arbitration agreement is in writing and identifies disputes submitted to arbitration.",
+          "review_type": "legal_review"
+        },
+        {
+          "section": "11",
+          "topic": "Appointment of arbitrators",
+          "clause_categories": ["Dispute Resolution", "Arbitration"],
+          "review_focus": "Review the procedure for appointing arbitrators.",
+          "review_type": "legal_review"
+        },
+        {
+          "section": "16",
+          "topic": "Arbitral tribunal jurisdiction",
+          "clause_categories": ["Dispute Resolution", "Arbitration"],
+          "review_focus": "Review provisions concerning the tribunal's jurisdiction.",
+          "review_type": "legal_review"
+        }
+      ]
+    },
+    {
+      "act": "Specific Relief Act, 1963",
+      "official_source": "https://www.indiacode.nic.in/indiacode/handle/123456789/1583",
+      "rules": [
+        {
+          "section": "10",
+          "topic": "Specific performance",
+          "clause_categories": ["Obligations", "Performance"],
+          "review_focus": "Review contractual performance obligations and potential specific-performance issues.",
+          "review_type": "legal_review"
+        },
+        {
+          "section": "20",
+          "topic": "Substituted performance",
+          "clause_categories": ["Termination", "Remedies", "Performance"],
+          "review_focus": "Review remedies involving substituted performance following breach.",
+          "review_type": "legal_review"
+        }
+      ]
+    },
+    {
+      "act": "Information Technology Act, 2000",
+      "official_source": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+      "rules": [
+        {
+          "section": "4-5",
+          "topic": "Electronic records and signatures",
+          "clause_categories": ["Electronic Signatures", "Execution"],
+          "review_focus": "Review recognition requirements for electronic records and electronic signatures.",
+          "review_type": "legal_review"
+        },
+        {
+          "section": "10A",
+          "topic": "Electronic contracts",
+          "clause_categories": ["Electronic Contracts", "Execution"],
+          "review_focus": "Review whether contract formation through electronic means raises relevant legal questions.",
+          "review_type": "legal_review"
+        }
+      ]
+    }
+  ],
+  "disclaimer": "This framework provides preliminary issue-spotting only. It does not determine legality, enforceability or provide legal advice. Applicability depends on the contract facts, current law and relevant exceptions."
+}

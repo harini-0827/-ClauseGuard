@@ -16,11 +16,18 @@ interface AnalysisResult {
     detected_clauses: {
     clause: string
     risk_level: string
-    explanation: {
+        explanation: {
       why_flagged: string
       potential_impact: string
       recommendation: string
     }
+    legal_references: {
+      act_name: string
+      section: string
+      relevance: string
+      verification_status?: string
+      source_url?: string
+    }[]
   }[]
   total_risks_detected: number
   risk_summary: {
@@ -32,11 +39,18 @@ interface AnalysisResult {
 }
 
 function App() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [isDragging, setIsDragging] = useState(false)
+  const [chatMessage, setChatMessage] = useState("");
+  const [chatHistory, setChatHistory] = useState<
+  { role: "user" | "assistant"; content: string }[]
+>([]);
+  const [isChatLoading, setIsChatLoading] = useState(false);
+  const [isGuardChatOpen, setIsGuardChatOpen] = useState(false);
 
   const selectFile = (file?: File) => {
     if (!file || loading) return
@@ -73,45 +87,113 @@ function App() {
     selectFile(event.dataTransfer.files[0])
   }
 
-  const handleUpload = async () => {
-    if (!selectedFile) {
-      setError('Please select a PDF file first.')
-      return
-    }
 
-    setLoading(true)
-    setError('')
-    setResult(null)
-
-    const formData = new FormData()
-    formData.append('file', selectedFile)
-
-    try {
-      const response = await fetch(
-        'http://127.0.0.1:8000/upload-pdf',
-        {
-          method: 'POST',
-          body: formData,
-        }
-      )
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.detail || 'PDF upload failed.')
-      }
-
-      setResult(data)
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Something went wrong.'
-      )
-    } finally {
-      setLoading(false)
-    }
+const handleUpload = async () => {
+  if (!selectedFile) {
+    setError('Please select a PDF file first.')
+    return
   }
+
+  // Validate empty file before uploading
+  if (selectedFile.size === 0) {
+    setError('Uploaded PDF is empty. Please select a valid PDF file.')
+    return
+  }
+
+  if (!selectedFile.name.toLowerCase().endsWith('.pdf')) {
+    setError('Please upload a PDF file.')
+    return
+  }
+
+  setLoading(true)
+  setError('')
+  setResult(null)
+
+  const formData = new FormData()
+  formData.append('file', selectedFile)
+
+  try {
+    const response = await fetch(
+      'http://127.0.0.1:8000/upload-pdf',
+      {
+        method: 'POST',
+        body: formData,
+      }
+    )
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.detail || 'PDF upload failed.')
+    }
+
+    setResult(data)
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : 'Something went wrong.'
+    )
+  } finally {
+    setLoading(false)
+  }
+}
+
+const handleSendMessage = async () => {
+  if (!chatMessage.trim() || isChatLoading) return;
+
+  const userMessage = chatMessage.trim();
+
+  const updatedHistory = [
+    ...chatHistory,
+    { role: "user" as const, content: userMessage }
+  ];
+
+  setChatHistory(updatedHistory);
+  setChatMessage("");
+  setIsChatLoading(true);
+
+  try {
+    const response = await fetch(
+      "http://127.0.0.1:8000/guard-chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: userMessage,
+          contract_text: result?.extracted_text || "",
+          analysis_context: result
+            ? JSON.stringify({
+                risk_summary: result.risk_summary,
+                detected_clauses: result.detected_clauses
+              })
+            : "",
+          history: chatHistory
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Guard AI could not respond.");
+    }
+
+    const data = await response.json();
+
+    setChatHistory([
+      ...updatedHistory,
+      { role: "assistant", content: data.reply }
+    ]);
+
+  } catch (error) {
+    console.error("Guard AI error:", error);
+    setError("Unable to connect to Guard AI. Please try again.");
+  } finally {
+    setIsChatLoading(false);
+  }
+};
+
   const handleDownloadReport = async () => {
     if (!result) return;
 
@@ -147,32 +229,71 @@ function App() {
   };
   return (
     <main className="dashboard">
-      <nav className="dashboard-nav">
-  <a href="#upload-section">Upload</a>
-  <a href="#history-section">History</a>
-  <a href="#comparison-section">Comparison</a>
-  <a href="#missing-section">Missing Clauses</a>
-  <a href="#conflict-section">Conflicts</a>
-  <a href="#obligations-section">Obligations</a>
-</nav>
-<HowItWorks />
-      <header id="upload-section" className="header">
-        <div>
-          <h1>ClauseGuard</h1>
-          <p>AI-Powered Contract Risk Analysis</p>
-        </div>
+      <button
+  className={`mobile-menu-toggle ${isSidebarOpen ? "sidebar-active" : ""}`}
+  onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+  aria-label="Toggle navigation menu"
+>
+  {isSidebarOpen ? "×" : "☰"}
+</button>
 
-        <label className="upload-button">
-          + Upload Contract
-          <input
-            type="file"
-            accept=".pdf,application/pdf"
-            onChange={handleFileChange}
-            disabled={loading}
-            hidden
-          />
-        </label>
-      </header>
+<nav className={`dashboard-nav ${isSidebarOpen ? "sidebar-open" : ""}`}>
+
+<div className="sidebar-brand">
+  <div className="brand-top">
+    <div className="brand-icon">⚖</div>
+    <h2>ClauseGuard</h2>
+  </div>
+  <p>SMART CONTRACT INTELLIGENCE</p>
+</div>
+
+  <a href="#upload-section" onClick={() => setIsSidebarOpen(false)}>Upload</a>
+<a href="#history-section" onClick={() => setIsSidebarOpen(false)}>History</a>
+<a href="#comparison-section" onClick={() => setIsSidebarOpen(false)}>Comparison</a>
+<a href="#missing-section" onClick={() => setIsSidebarOpen(false)}>Missing Clauses</a>
+<a href="#conflict-section" onClick={() => setIsSidebarOpen(false)}>Conflicts</a>
+<a href="#obligations-section" onClick={() => setIsSidebarOpen(false)}>Obligations</a>
+<a
+  href="#guard-chat-section"
+  onClick={(event) => {
+    event.preventDefault();
+    setIsGuardChatOpen(true);
+    setIsSidebarOpen(false);
+  }}
+>
+  Chat with Guard
+</a>
+<a href="#how-it-works" onClick={() => setIsSidebarOpen(false)}>How It Works</a>
+</nav>
+{isSidebarOpen && (
+  <div
+    className="sidebar-overlay"
+    onClick={() => setIsSidebarOpen(false)}
+  />
+)}
+
+
+<header id="upload-section" className="header">
+  <div className="hero-title-area">
+    <div>
+      <h1>ClauseGuard</h1>
+      <p>AI-Powered Contract Risk Analysis</p>
+    </div>
+
+  </div>
+
+  <label className="upload-button">
+    + Upload Contract
+    <input
+      type="file"
+      accept=".pdf,application/pdf"
+      onChange={handleFileChange}
+      disabled={loading}
+      hidden
+    />
+  </label>
+</header>
+
 
       <label
         className={`drop-zone${isDragging ? ' is-dragging' : ''}`}
@@ -405,6 +526,41 @@ function App() {
             <p>{clause.explanation.recommendation}</p>
           </div>
         </div>
+        <div className="legal-references">
+  <h4>⚖️ Legal References & Applicable Laws</h4>
+  {(clause.legal_references ?? []).length > 0 ? (
+    clause.legal_references.map((reference, refIndex) => (
+      <div className="legal-reference-card" key={refIndex}>
+        <p>
+          <strong>Applicable Law:</strong> {reference.act_name}
+        </p>
+
+        <p>
+          <strong>Section:</strong> {reference.section}
+        </p>
+
+        <p>
+          <strong>Why Relevant:</strong> {reference.relevance}
+        </p>
+
+        <p className="legal-verification">
+          ⚠️ {reference.verification_status || "Requires legal verification"}
+        </p>
+
+        <a
+          href={reference.source_url || "https://www.indiacode.nic.in/"}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Official India Code ↗
+        </a>
+      </div>
+    ))
+  ) : (
+    <p>No verified legal reference identified. Legal verification required.</p>
+  )}
+</div>
+
       </div>
     ))
   ) : (
@@ -430,23 +586,34 @@ function App() {
           </p>
         </section>
       )}
-      {selectedFile && (
+      {selectedFile &&
+  selectedFile.size > 0 &&
+  selectedFile.name.toLowerCase().endsWith('.pdf') && (
   <PDFViewer
     file={selectedFile}
     clauses={result?.detected_clauses || []}
   />
 )}
-            <DocumentHistory />
+            <section
+  id="history-section"
+  style={{ scrollMarginTop: "30px" }}
+>
+  <DocumentHistory />
+</section>
 
 <DocumentComparison />
 <MissingClauseDetection />
 <ConflictingClauseDetection />
 <ObligationsDetection />
+<div id="how-it-works" style={{ scrollMarginTop: "30px" }}>
+  <HowItWorks />
+</div>
 
 <footer className="legal-disclaimer">
   <div className="disclaimer-icon">⚖️</div>
 
   <div>
+
     <h3>Important Legal Disclaimer</h3>
 
     <p>
@@ -464,6 +631,126 @@ function App() {
     </p>
   </div>
 </footer>
+
+<button
+  className="guard-chat-launcher cute-robot-launcher"
+  onClick={() => setIsGuardChatOpen(!isGuardChatOpen)}
+  aria-label="Open Guard AI chat"
+  title="Chat with Guard AI"
+>
+  <span className="cute-robot">
+    <span className="robot-antenna">
+      <span />
+    </span>
+    <span className="robot-head">
+      <span className="robot-ear left" />
+      <span className="robot-ear right" />
+      <span className="robot-eyes">
+        <i />
+        <i />
+      </span>
+      <span className="robot-smile" />
+      <span className="robot-cheek left" />
+      <span className="robot-cheek right" />
+    </span>
+    <span className="robot-body">
+      <span className="robot-heart">♥</span>
+    </span>
+    <span className="robot-arm left" />
+    <span className="robot-arm right" />
+    <span className="robot-leg left" />
+    <span className="robot-leg right" />
+  </span>
+</button>
+
+{isGuardChatOpen && (
+  <section id="guard-chat-section" className="guard-chat-section guard-chat-floating">
+
+<div className="guard-chat-header">
+  <div>
+    <h2>✨ Chat with Guard AI</h2>
+    <p>Your intelligent contract analysis assistant</p>
+  </div>
+
+  <div className="guard-chat-header-actions">
+    <span className="guard-status">● AI Assistant</span>
+
+    <button
+      className="guard-chat-close"
+      onClick={() => setIsGuardChatOpen(false)}
+      aria-label="Close Guard AI"
+      title="Close chat"
+    >
+      ×
+    </button>
+  </div>
+</div>
+
+
+  <div className="guard-chat-messages">
+    {chatHistory.length === 0 && (
+      <div className="guard-chat-welcome">
+        <h3>Hello! I'm Guard AI.</h3>
+        <p>
+          Ask me about contract clauses, detected risks,
+          recommendations, or Indian legal provisions.
+        </p>
+      </div>
+    )}
+
+    {chatHistory.map((message, index) => (
+      <div
+        key={index}
+        className={`guard-message ${message.role}`}
+      >
+        <strong>
+          {message.role === "user" ? "You" : "Guard AI"}
+        </strong>
+        <p>{message.content}</p>
+      </div>
+    ))}
+
+    {isChatLoading && (
+  <div className="guard-message assistant typing-indicator">
+    <span></span>
+    <span></span>
+    <span></span>
+    <small>Guard AI is thinking</small>
+  </div>
+)}
+  </div>
+
+  <form
+    className="guard-chat-input"
+    onSubmit={(event) => {
+      event.preventDefault();
+      handleSendMessage();
+    }}
+  >
+    <input
+      type="text"
+      value={chatMessage}
+      onChange={(event) => setChatMessage(event.target.value)}
+      placeholder="Ask Guard AI about your contract..."
+      disabled={isChatLoading}
+    />
+
+    <button
+      type="submit"
+      disabled={!chatMessage.trim() || isChatLoading}
+    >
+      {isChatLoading ? "Thinking..." : "Send"}
+    </button>
+  </form>
+
+  {!result && (
+    <p className="guard-chat-note">
+      Upload a contract to enable contract-specific answers.
+    </p>
+  )}
+  </section>
+)}
+
     </main>
   )
 }

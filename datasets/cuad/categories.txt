@@ -1,0 +1,41 @@
+1. Highlight the parts (if any) of this contract related to "Document Name" that should be reviewed by a lawyer.
+2. Highlight the parts (if any) of this contract related to "Parties" that should be reviewed by a lawyer.
+3. Highlight the parts (if any) of this contract related to "Agreement Date" that should be reviewed by a lawyer.
+4. Highlight the parts (if any) of this contract related to "Effective Date" that should be reviewed by a lawyer.
+5. Highlight the parts (if any) of this contract related to "Expiration Date" that should be reviewed by a lawyer.
+6. Highlight the parts (if any) of this contract related to "Renewal Term" that should be reviewed by a lawyer.
+7. Highlight the parts (if any) of this contract related to "Notice Period To Terminate Renewal" that should be reviewed by a lawyer.
+8. Highlight the parts (if any) of this contract related to "Governing Law" that should be reviewed by a lawyer.
+9. Highlight the parts (if any) of this contract related to "Most Favored Nation" that should be reviewed by a lawyer.
+10. Highlight the parts (if any) of this contract related to "Non-Compete" that should be reviewed by a lawyer.
+11. Highlight the parts (if any) of this contract related to "Exclusivity" that should be reviewed by a lawyer.
+12. Highlight the parts (if any) of this contract related to "No-Solicit Of Customers" that should be reviewed by a lawyer.
+13. Highlight the parts (if any) of this contract related to "Competitive Restriction Exception" that should be reviewed by a lawyer.
+14. Highlight the parts (if any) of this contract related to "No-Solicit Of Employees" that should be reviewed by a lawyer.
+15. Highlight the parts (if any) of this contract related to "Non-Disparagement" that should be reviewed by a lawyer.
+16. Highlight the parts (if any) of this contract related to "Termination For Convenience" that should be reviewed by a lawyer.
+17. Highlight the parts (if any) of this contract related to "Rofr/Rofo/Rofn" that should be reviewed by a lawyer.
+18. Highlight the parts (if any) of this contract related to "Change Of Control" that should be reviewed by a lawyer.
+19. Highlight the parts (if any) of this contract related to "Anti-Assignment" that should be reviewed by a lawyer.
+20. Highlight the parts (if any) of this contract related to "Revenue/Profit Sharing" that should be reviewed by a lawyer.
+21. Highlight the parts (if any) of this contract related to "Price Restrictions" that should be reviewed by a lawyer.
+22. Highlight the parts (if any) of this contract related to "Minimum Commitment" that should be reviewed by a lawyer.
+23. Highlight the parts (if any) of this contract related to "Volume Restriction" that should be reviewed by a lawyer.
+24. Highlight the parts (if any) of this contract related to "Ip Ownership Assignment" that should be reviewed by a lawyer.
+25. Highlight the parts (if any) of this contract related to "Joint Ip Ownership" that should be reviewed by a lawyer.
+26. Highlight the parts (if any) of this contract related to "License Grant" that should be reviewed by a lawyer.
+27. Highlight the parts (if any) of this contract related to "Non-Transferable License" that should be reviewed by a lawyer.
+28. Highlight the parts (if any) of this contract related to "Affiliate License-Licensor" that should be reviewed by a lawyer.
+29. Highlight the parts (if any) of this contract related to "Affiliate License-Licensee" that should be reviewed by a lawyer.
+30. Highlight the parts (if any) of this contract related to "Unlimited/All-You-Can-Eat-License" that should be reviewed by a lawyer.
+31. Highlight the parts (if any) of this contract related to "Irrevocable Or Perpetual License" that should be reviewed by a lawyer.
+32. Highlight the parts (if any) of this contract related to "Source Code Escrow" that should be reviewed by a lawyer.
+33. Highlight the parts (if any) of this contract related to "Post-Termination Services" that should be reviewed by a lawyer.
+34. Highlight the parts (if any) of this contract related to "Audit Rights" that should be reviewed by a lawyer.
+35. Highlight the parts (if any) of this contract related to "Uncapped Liability" that should be reviewed by a lawyer.
+36. Highlight the parts (if any) of this contract related to "Cap On Liability" that should be reviewed by a lawyer.
+37. Highlight the parts (if any) of this contract related to "Liquidated Damages" that should be reviewed by a lawyer.
+38. Highlight the parts (if any) of this contract related to "Warranty Duration" that should be reviewed by a lawyer.
+39. Highlight the parts (if any) of this contract related to "Insurance" that should be reviewed by a lawyer.
+40. Highlight the parts (if any) of this contract related to "Covenant Not To Sue" that should be reviewed by a lawyer.
+41. Highlight the parts (if any) of this contract related to "Third Party Beneficiary" that should be reviewed by a lawyer.

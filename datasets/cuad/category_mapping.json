@@ -1,0 +1,208 @@
+
+{
+  "Affiliate License-Licensee": {
+    "clauseguard_category": "Affiliate Licensing",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Affiliate License-Licensor": {
+    "clauseguard_category": "Affiliate Licensing",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Agreement Date": {
+    "clauseguard_category": "",
+    "evaluation_status": "metadata",
+    "classification_type": "metadata"
+  },
+  "Anti-Assignment": {
+    "clauseguard_category": "Assignment and Transfer",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Audit Rights": {
+    "clauseguard_category": "Audit Rights",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Cap On Liability": {
+    "clauseguard_category": "Limitation of Liability",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Change Of Control": {
+    "clauseguard_category": "Change of Control",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Competitive Restriction Exception": {
+    "clauseguard_category": "Non-Compete Exceptions",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Covenant Not To Sue": {
+    "clauseguard_category": "Covenant Not to Sue",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Document Name": {
+    "clauseguard_category": "",
+    "evaluation_status": "metadata",
+    "classification_type": "metadata"
+  },
+  "Effective Date": {
+    "clauseguard_category": "",
+    "evaluation_status": "metadata",
+    "classification_type": "metadata"
+  },
+  "Exclusivity": {
+    "clauseguard_category": "Exclusivity",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Expiration Date": {
+    "clauseguard_category": "",
+    "evaluation_status": "metadata",
+    "classification_type": "metadata"
+  },
+  "Governing Law": {
+    "clauseguard_category": "Governing Law",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Insurance": {
+    "clauseguard_category": "Insurance Obligations",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Ip Ownership Assignment": {
+    "clauseguard_category": "Intellectual Property Ownership",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Irrevocable Or Perpetual License": {
+    "clauseguard_category": "License Rights and Restrictions",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Joint Ip Ownership": {
+    "clauseguard_category": "Intellectual Property Ownership",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "License Grant": {
+    "clauseguard_category": "License Rights and Restrictions",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Liquidated Damages": {
+    "clauseguard_category": "Liquidated Damages",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Minimum Commitment": {
+    "clauseguard_category": "Commercial Commitments",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Most Favored Nation": {
+    "clauseguard_category": "Most Favored Nation",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "No-Solicit Of Customers": {
+    "clauseguard_category": "Non-Solicitation",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "No-Solicit Of Employees": {
+    "clauseguard_category": "Non-Solicitation",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Non-Compete": {
+    "clauseguard_category": "Non-Compete",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Non-Disparagement": {
+    "clauseguard_category": "Non-Disparagement",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Non-Transferable License": {
+    "clauseguard_category": "License Rights and Restrictions",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Notice Period To Terminate Renewal": {
+    "clauseguard_category": "Renewal and Non-Renewal",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Parties": {
+    "clauseguard_category": "",
+    "evaluation_status": "metadata",
+    "classification_type": "metadata"
+  },
+  "Post-Termination Services": {
+    "clauseguard_category": "Post-Termination Obligations",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Price Restrictions": {
+    "clauseguard_category": "Pricing and Commercial Terms",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Renewal Term": {
+    "clauseguard_category": "Renewal and Non-Renewal",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Revenue/Profit Sharing": {
+    "clauseguard_category": "Revenue and Profit Sharing",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Rofr/Rofo/Rofn": {
+    "clauseguard_category": "Rights of First Refusal and Offer",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Source Code Escrow": {
+    "clauseguard_category": "Source Code Escrow",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Termination For Convenience": {
+    "clauseguard_category": "Termination for Convenience",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Third Party Beneficiary": {
+    "clauseguard_category": "Third-Party Beneficiary Rights",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Uncapped Liability": {
+    "clauseguard_category": "Limitation of Liability",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Unlimited/All-You-Can-Eat-License": {
+    "clauseguard_category": "License Rights and Restrictions",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Volume Restriction": {
+    "clauseguard_category": "Volume Restrictions",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  },
+  "Warranty Duration": {
+    "clauseguard_category": "Warranty Period",
+    "evaluation_status": "mapped",
+    "classification_type": "legal_clause"
+  }
+}

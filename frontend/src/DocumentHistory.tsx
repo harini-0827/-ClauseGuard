@@ -14,14 +14,21 @@ interface Document {
 interface DocumentDetails extends Document {
   extracted_text: string;
   analysis_data: {
-    clause: string;
-    risk_level: string;
-    explanation: {
-      why_flagged: string;
-      potential_impact: string;
-      recommendation: string;
-    };
+  clause: string;
+  risk_level: string;
+  explanation: {
+    why_flagged: string;
+    potential_impact: string;
+    recommendation: string;
+  };
+  legal_references?: {
+    act_name: string;
+    section: string;
+    relevance: string;
+    verification_status?: string;
+    source_url?: string;
   }[];
+}[];
 }
 
 function DocumentHistory() {
@@ -149,7 +156,7 @@ function DocumentHistory() {
                   deleteDocument(document.id);
                 }}
               >
-                Delete
+                 🗑️
               </button>
               </div>
             </div>
@@ -182,6 +189,31 @@ function DocumentHistory() {
               <p>{clause.explanation.why_flagged}</p>
               <p>{clause.explanation.potential_impact}</p>
               <p>{clause.explanation.recommendation}</p>
+              <div className="legal-references">
+  <h4>⚖️ Legal References & Applicable Laws</h4>
+
+  {(clause.legal_references ?? []).length > 0 ? (
+    clause.legal_references!.map((reference, refIndex) => (
+      <div className="legal-reference-card" key={refIndex}>
+        <p><strong>Applicable Law:</strong> {reference.act_name}</p>
+        <p><strong>Section:</strong> {reference.section}</p>
+        <p><strong>Why Relevant:</strong> {reference.relevance}</p>
+        <p className="legal-verification">
+          ⚠️ {reference.verification_status || "Requires legal verification"}
+        </p>
+        <a
+          href={reference.source_url || "https://www.indiacode.nic.in/"}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Official India Code ↗
+        </a>
+      </div>
+    ))
+  ) : (
+    <p>No legal references identified. Legal verification required.</p>
+  )}
+</div>
             </div>
           ))}
         </div>
